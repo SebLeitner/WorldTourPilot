@@ -25,12 +25,13 @@ const byId=i=>F.find(f=>f.id===i),legId=i=>T.legs.find(l=>l.id===i)
 const wt=l=>'WT'+String(T.legs.indexOf(l)+1).padStart(3,'0')
 function link(l){
  const params=new URLSearchParams({
-  type:'A20N',orig:l.a.code,dest:l.b.code,
+  // SimBrief public A20N variant "FlyByWire (MSFS) - All Versions".
+  type:'337364_1631550522735',reg:'D-ASTI',orig:l.a.code,dest:l.b.code,
   units:'KGS',addedfuel_units:'wgt',addedfuel_label:'extra',addedfuel:'2.0'
  })
  return 'https://dispatch.simbrief.com/options/custom?'+params
 }
-function buttons(l){return `<div class="buttons"><a class="btn primary" target="_blank" rel="noopener" href="${link(l)}">In SimBrief planen ↗</a><small>Extra Fuel · +2.000 kg in SimBrief prüfen</small><a class="btn" href="#leg/${l.id}">Reiseführer</a></div>`}
+function buttons(l){return `<div class="buttons"><a class="btn primary" target="_blank" rel="noopener" href="${link(l)}">In SimBrief planen ↗</a><small>FBW A32NX · D-ASTI · Extra Fuel +2.000 kg</small><a class="btn" href="#leg/${l.id}">Reiseführer</a></div>`}
 function entry(l){
  const done=D.matches[l.id]
  return `<a class="entry ${l===next?'active':''}" href="#leg/${l.id}"><span class="${done||l===next?'mint':'dim'}">${wt(l)}</span><div>${route(l)}<small>${codes(l)} · ${num(l.nm)} NM</small></div><small>${done?'✓ Geflogen':l===next?'Nächster Flug':duration(l.minutes)}</small></a>`
@@ -106,7 +107,7 @@ function leg(l){
  <div class="pair"><div class="card">${tag('Fotomotiv')}<h2>${esc(l.poi||l.b.name)}</h2><p>${esc(l.tip)}</p>${l.poi?`<b>${esc(l.month)} · eher ${left?'links':'rechts'}</b><p>Geschätzte Seite relativ zur direkten Verbindung. Die tatsächliche Flugroute, das Wetter und die Anflugrichtung entscheiden.</p><a target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat=${l.lat}&mlon=${l.lon}">Motiv auf Karte ↗</a>`:''}</div>
  <div class="card">${tag('Vor dem Flug')}<h2>Szenerie & Planung</h2>${/^https:\/\/(www\.flightsimulator\.com|flightsim\.to|orbxdirect\.com)\//.test(l.url)?`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.addon)} ↗</a>`:''}
  <p>Regionale Updates im Inhaltsmanager prüfen. Suchlinks führen zur Auswahl, die Kompatibilität mit MSFS 2020 vor dem Download prüfen.</p>
- <a class="btn primary" href="${link(l)}" target="_blank" rel="noopener">In SimBrief planen ↗</a><small>Extra Fuel · +2.000 kg in SimBrief prüfen</small></div></div>
+ <a class="btn primary" href="${link(l)}" target="_blank" rel="noopener">In SimBrief planen ↗</a><small>FBW A32NX · D-ASTI · Extra Fuel +2.000 kg</small></div></div>
  <button onclick="assign('${l.id}')">Flug nachträglich zuordnen</button>`
 }
 function assign(k){dialog('<h2>Flug auswählen</h2><p>Manuelle Auswahl hat Vorrang vor der automatischen Zuordnung.</p>'+F.filter(f=>f.status!='Unterwegs').map(f=>`<button class="entry" onclick="edit('${f.id}',{link:'${k}'});$('#modal').close()">${date(f.start)} · ${codes(f)} · ${esc(f.status)}</button>`).join(''))}
