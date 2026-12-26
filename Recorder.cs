@@ -29,30 +29,61 @@ class Recorder(Store store) {
  }
  public void Reset(){
   if(Current is {Status:"Unterwegs"} f){f.Status="Unterbrochen";Save(f);}
-  Current=null;Sky=new();Position=last=null;Hint="";plan=null;dest="";PlanStatus="";
+  pending=null;Current=null;Sky=new();Position=last=null;Hint="";plan=null;dest="";PlanStatus="";
   air=ground=frames=cameraDelay=still=level=0;approach=arrived=cruise=false;hints.Clear();nextFetch=default;
  }
- async Task Fetch(Flight f,string pilot){
+ Task? pending;
+ public bool Refreshing=>pending is {IsCompleted:false};
+ internal Func<string,Task<string>> Download=async pilot=>{
+  using var h=new HttpClient{Timeout=TimeSpan.FromSeconds(12)};
+  return await h.GetStringAsync("https://www.simbrief.com/api/xml.fetcher.php?userid="+Uri.EscapeDataString(pilot)+"&json=1");
+ };
+ public Task RefreshPlan(){
+  lock(store){
+   if(pending is {IsCompleted:false})return pending;
+   if(string.IsNullOrWhiteSpace(store.Options.Pilot)){
+    PlanStatus="Bitte am Simulator-PC die SimBrief Pilot ID eintragen.";
+    return Task.CompletedTask;
+   }
+   nextFetch=DateTime.UtcNow.AddMinutes(2);
+   return pending=Fetch(Current,store.Options.Pilot);
+  }
+ }
+ async Task Fetch(Flight? f,string pilot){
+  bool Stale()=>Current!=f||store.Options.Pilot!=pilot;
+  string Keep(string message)=>plan==null||arrived?message:message+" · Ziel bleibt "+dest;
   try{
-   using var h=new HttpClient{Timeout=TimeSpan.FromSeconds(12)};
-   string data=await h.GetStringAsync("https://www.simbrief.com/api/xml.fetcher.php?userid="+Uri.EscapeDataString(pilot)+"&json=1");
+   var data=await Download(pilot);
    using var doc=JsonDocument.Parse(data);
    var root=doc.RootElement;
-   string Icao(string k)=>root.GetProperty(k).GetProperty("icao_code").GetString()!;
+   string Icao(string k)=>root.GetProperty(k).GetProperty("icao_code").GetString()?.Trim().ToUpperInvariant()??"";
    lock(store){
-    if(f!=Current||arrived)return;
-    if(root.TryGetProperty("params",out var meta)&&meta.TryGetProperty("time_generated",out var utc)&&long.TryParse(utc.ToString(),out var stamp)&&DateTimeOffset.UtcNow.ToUnixTimeSeconds()-stamp>86400){PlanStatus="SimBrief · älter als 24 Stunden";return;}
-    if(Icao("origin")!=f.A?.Code){PlanStatus="SimBrief · anderer Start";return;}
-    dest=Icao("destination");plan=data;
-    Sky.SetPlan(root,store.Airports.GetValueOrDefault(dest));PlanStatus="SimBrief → "+dest;
+    if(Stale())return;
+    if(root.TryGetProperty("params",out var meta)&&meta.TryGetProperty("time_generated",out var utc)&&long.TryParse(utc.ToString(),out var stamp)&&DateTimeOffset.UtcNow.ToUnixTimeSeconds()-stamp>86400){
+     PlanStatus=Keep("Flugplan älter als 24 Stunden");return;
+    }
+    var origin=Icao("origin");var target=Icao("destination");
+    if(origin.Length==0||target.Length==0)throw new JsonException();
+    if(f==null||arrived){PlanStatus=$"Vorschau · {origin} → {target}";return;}
+    if(f.A==null){PlanStatus=Keep("Startflughafen noch unbekannt");return;}
+    if(origin!=f.A.Code){PlanStatus=Keep($"Anderer Start · {origin} statt {f.A.Code}");return;}
+    var updated=new SkyLog{Points=Sky.Points};
+    updated.SetPlan(root,store.Airports.GetValueOrDefault(target));
+    Sky=updated;dest=target;plan=data;
+    PlanStatus=$"{origin} → {dest} · übernommen um {DateTime.Now:HH:mm:ss}";
+    if(f.HasSky)store.Write("sky/"+f.Id,Sky);
    }
-  }catch(Exception ex){lock(store)if(Current==f)PlanStatus="Kein passender Flugplan";store.Log("SimBrief "+ex.GetType().Name);}
+  }catch(Exception ex){
+   lock(store)if(!Stale())PlanStatus=Keep(ex is HttpRequestException or TaskCanceledException?"SimBrief nicht erreichbar":"Kein gültiger Flugplan");
+   store.Log("SimBrief "+ex.GetType().Name);
+  }
  }
  // Samples arrive at roughly 1 Hz. Never integrate over pauses or missed frames.
  public void Tick(Sample p,double dt=1){
   if(!double.IsFinite(p.X+p.Y+p.Alt+p.Speed+p.Height+p.Rate)||Math.Abs(p.X)>90||Math.Abs(p.Y)>180||p.X==0&&p.Y==0)return;
   bool on=p.Ground>.5;
   if(Current==null){
+   pending=null;PlanStatus="";nextFetch=default;
    Current=new(){A=on?store.Near(p):null,Gap=!on};
    Position=p;
    if(on&&!parked)Photo("Abflug");
@@ -62,8 +93,7 @@ class Recorder(Store store) {
   var prev=last??p;Position=last=p;
   frames++;
   if(!arrived&&store.Options.Pilot!=""&&DateTime.UtcNow>=nextFetch&&(on&&air==0&&f.Status=="In Vorbereitung"||plan==null&&frames<300)){
-   nextFetch=DateTime.UtcNow.AddMinutes(2);
-   _=Fetch(f,store.Options.Pilot);
+   _=RefreshPlan();
   }
   if(p.Camera!=prev.Camera)cameraDelay=p.Camera is 3 or 4 or 9 or 10 or 19?3:0;
   if(cameraDelay>0&&--cameraDelay==0)Photo("Aussenansicht");

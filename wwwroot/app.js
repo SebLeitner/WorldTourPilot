@@ -228,11 +228,25 @@ async function detail(){
   f.photos.forEach((p,j)=>L.circleMarker([p.x,p.y],{radius:6,color:'#4b23a1'}).bindTooltip(esc(p.reason)).on('click',()=>showPhoto(f.id,j)).addTo(leaf))
  }
 }
+let refreshing=false
+function simbriefPanel(){
+ const busy=refreshing||D.refreshing
+ return `<section class="card row spread" aria-label="SimBrief">
+ <div><b>SimBrief</b><br><span role="status">${busy?'Flugplan wird abgerufen …':esc(D.planStatus||(D.live?'Noch kein Flugplan':'Vorschau vor dem Start möglich'))}</span></div>
+ <button onclick="refreshSimbrief()" ${busy?'disabled':''}>↻ ${busy?'Aktualisiere …':'Jetzt aktualisieren'}</button>
+ </section><br>`
+}
+async function refreshSimbrief(){
+ if(refreshing)return
+ refreshing=true;render()
+ try{await api('simbrief/refresh',{})}
+ finally{refreshing=false;if(mode==='home')await load()}
+}
 function render(){
  $('#nav').innerHTML='<a href="/passenger" target="_blank" rel="noopener">✈ SkyView</a>'+Object.entries(pages).map(([k,v])=>`<a class="${mode==k?'active':''}" href="#${k}">${v}</a>`).join('')
  $('#status').textContent=D.status;$('#status').className=D.position?'live':''
  const content=({home,tour,map:mapPage,pass,book,settings,log:()=>'<h1>Flugbuch</h1><div class="card">'+(F.map(line).join('')||empty)+'</div>',photos:()=>'<h1>Erinnerungen</h1>'+gallery(F),leg:()=>leg(legId(id)),flight:()=>flight(byId(id))}[mode]||home)()
- $('#main').innerHTML=(mode==='home'?freeFlight():'')+(mode==='home'&&D.live?`<div class="card row spread"><b>${esc(D.status)}</b>${esc(D.planStatus)} ${esc(D.hint)}<button onclick="api('photo',{})">Foto aufnehmen</button></div><br>`:'')+content
+ $('#main').innerHTML=(mode==='home'?freeFlight()+simbriefPanel():'')+(mode==='home'&&D.live?`<div class="card row spread"><b>${esc(D.status)}</b>${esc(D.hint)}<button onclick="api('photo',{})">Foto aufnehmen</button></div><br>`:'')+content
 }
 async function load(){
  D=await api('state');T=D.tours.find(t=>t.id===D.active);F=[...D.flights].reverse()

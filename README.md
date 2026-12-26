@@ -1,4 +1,4 @@
-# WorldTourPilot 0.6.0
+# WorldTourPilot 0.6.1
 
 Dein lokales Reisejournal für den Microsoft Flight Simulator 2020 unter Windows x64. Behalte alle Flüge, blättere durch Fotos und entdecke die nächste offene Etappe. Die Vorlage führt in 57 Flügen von München einmal um die Welt.
 
@@ -22,6 +22,10 @@ Ohne Autostart den Schalter weglassen. Zum Entfernen der Autostart-Verknüpfung 
 
 4. Beim ersten Start öffnet sich die Übersicht. Danach genügt ein Doppelklick im Tray. Standardadresse [127.0.0.1:18766](http://127.0.0.1:18766). Ist der Port belegt, sucht das Programm den nächsten freien. Die tatsächliche Adresse steht im Tray und im lokalen Log.
 5. Optional unter Einstellungen die numerische SimBrief Pilot ID eintragen. Im [SimBrief-Konto](https://dispatch.simbrief.com/account) findest du sie. Vor dem Start einen neuen Flugplan generieren. Beim Planungslink Start, Ziel und A20N prüfen. Kein Login im Journal nötig.
+
+## SimBrief sofort aktualisieren
+
+Unter „Freier Flug“ auf **SimBrief → Jetzt aktualisieren** klicken. Ohne laufenden Flug erscheint eine Vorschau. Am Boden und unterwegs übernimmt WorldTourPilot einen neuen passenden Plan sofort. Der Startflughafen muss übereinstimmen. Bei einem Fehler bleibt der zuletzt übernommene Plan erhalten. Die automatische Abfrage am Boden bleibt aktiv. Die Übernahme aktualisiert das Journal und SkyView. Flugsimulator, MCDU und Tankinhalt bleiben unverändert.
 
 ## Unterwegs
 

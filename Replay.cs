@@ -1,3 +1,4 @@
+using System.Text.Json;
 static class Replay {
  static void Check(bool ok,string label){
   if(!ok)throw new Exception(label);
@@ -15,6 +16,28 @@ static class Replay {
   Check(t.Legs.Count==57&&t.Legs.Sum(x=>x.Nm)==43872&&t.Legs.Zip(t.Legs.Skip(1)).All(p=>p.First.B.Code==p.Second.A.Code),"57 zusammenhängende Etappen");
   Check(Program.NetworkAllowed(System.Net.IPAddress.Parse("192.168.1.40"),true)&&!Program.NetworkAllowed(System.Net.IPAddress.Parse("192.168.1.40"),false)&&!Program.NetworkAllowed(System.Net.IPAddress.Parse("1.1.1.1"),true),"Privates LAN");
   Check(Geo.Nm(0,179,0,-179) is >119 and <121,"Datumsgrenze");
+  var manual=new Recorder(s);
+  manual.RefreshPlan().GetAwaiter().GetResult();
+  Check(manual.PlanStatus.Contains("Pilot ID"),"Hinweis bei fehlender Pilot ID");
+  s.Options=s.Options with{Pilot="123"};
+  var reply=new TaskCompletionSource<string>();
+  int requests=0;
+  manual.Download=_=>{requests++;return reply.Task;};
+  string Plan(string a,string b)=>JsonSerializer.Serialize(new{origin=new{icao_code=a},destination=new{icao_code=b}});
+  var start=t.Legs[0].A;
+  manual.Tick(new(start.X,start.Y,1,0,0,0,2,1));
+  var click=manual.RefreshPlan();
+  Check(requests==1&&manual.Refreshing,"Laufenden Abruf teilen");
+  reply.SetResult(Plan("EDDM","LIPZ"));click.GetAwaiter().GetResult();
+  manual.Download=_=>Task.FromResult(Plan("EDDM","LDDU"));
+  manual.RefreshPlan().GetAwaiter().GetResult();
+  Check(manual.Sky.Destination?.Code=="LDDU","Sofortiger manueller Zielwechsel");
+  manual.Download=_=>Task.FromResult(Plan("LIPZ","EDDM"));
+  manual.RefreshPlan().GetAwaiter().GetResult();
+  Check(manual.Sky.Destination?.Code=="LDDU"&&manual.PlanStatus.Contains("Anderer Start"),"Abweichender Plan überschreibt Ziel nicht");
+  manual.Reset();manual.RefreshPlan().GetAwaiter().GetResult();
+  Check(manual.PlanStatus.Contains("Vorschau")&&manual.Sky.Destination==null,"Vorschau vor MSFS-Start");
+  s.Options=s.Options with{Pilot=""};
   var a=t.Legs[0];var b=t.Legs[1];
   r.Tick(new(a.A.X,a.A.Y,1,1,0,0,2,1));r.Reset();
   Check(s.Flights.Count==0,"Kein Log am Gate");

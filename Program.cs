@@ -58,7 +58,7 @@ class Program {
     var t=store.Tours.First(x=>x.Id==store.Active);
     var matches=store.Match(t);
     return Results.Text(JsonSerializer.Serialize(new{store.Tours,store.Active,store.Flights,matches,
-     live=rec.Current,rec.Position,rec.Status,rec.Hint,rec.PhotoStatus,rec.PlanStatus,port,
+     live=rec.Current,rec.Position,rec.Status,rec.Hint,rec.PhotoStatus,rec.PlanStatus,rec.Refreshing,port,
      root=Local(c)?root:"",lanUrls=Local(c)?lanUrls:[],settings=Local(c)?store.Options:null,
      airports=store.Airports.Count},Store.Json),"application/json");
    }
@@ -115,6 +115,10 @@ class Program {
     }
     store.Save(f);return Results.Ok();
    }
+  });
+  app.MapPost("/api/simbrief/refresh",async ()=>{
+   await rec.RefreshPlan();
+   return Results.Ok();
   });
   app.MapPost("/api/photo",()=>{lock(store)rec.Photo("Favorit");return Results.Ok();});
   app.Start();
