@@ -1,0 +1,44 @@
+static class Replay {
+ static void Check(bool ok,string label){
+  if(!ok)throw new Exception(label);
+  Console.WriteLine("OK "+label);
+ }
+ static void Fly(Recorder r,Leg l,bool jump=false){
+  Sample At(double t,bool ground)=>new(l.A.X+(l.B.X-l.A.X)*t,l.A.Y+(l.B.Y-l.A.Y)*t,ground?1:0,ground?15:400,ground?100:23000,ground?1:22000,2,0);
+  r.Tick(At(0,true));
+  for(int i=0;i<1800;i++)r.Tick(At(jump&&i==200?.8:i/1800d,false));
+  for(int i=0;i<10;i++)r.Tick(At(1,true));
+ }
+ public static void Test(){
+  var path=Path.Combine(Path.GetTempPath(),Guid.NewGuid().ToString("N"));
+  var s=new Store(path);var r=new Recorder(s);var t=s.Tours.Single();
+  Check(t.Legs.Count==57&&t.Legs.Sum(x=>x.Nm)==43872&&t.Legs.Zip(t.Legs.Skip(1)).All(p=>p.First.B.Code==p.Second.A.Code),"57 zusammenhängende Etappen");
+  Check(Geo.Nm(0,179,0,-179) is >119 and <121,"Datumsgrenze");
+  var a=t.Legs[0];var b=t.Legs[1];
+  r.Tick(new(a.A.X,a.A.Y,1,1,0,0,2,1));r.Reset();
+  Check(s.Flights.Count==0,"Kein Log am Gate");
+  Fly(r,a);Check(s.Match(t).Count==1&&s.Flights[0].Nm is >170 and <175,"Tour erkannt");
+  Fly(r,b);Check(s.Match(t).Count==2,"Turnaround");
+  r.Reset();Fly(r,a);Check(s.Match(t).Count==2,"Wiederholung");
+  r.Reset();Fly(r,a with{B=b.B});Check(s.Match(t).Count==2&&s.Flights.Count==4,"Freier Flug");
+  r.Reset();Fly(r,t.Legs[2],true);Check(s.Flights.Last().Status=="Prüfen"&&s.Match(t).Count==2,"Positionssprung");
+  r.Reset();for(int i=0;i<5;i++)r.Tick(new(48,11,0,100,500,500,2,0));
+  r.Reset();Check(s.Flights.Last().Status=="Unterbrochen","Abbruch");
+  var second=new Store(Path.Combine(path,"second"));
+  var leg=second.Tours.First().Legs[0];var trial=new Recorder(second);
+  trial.Tick(new(leg.A.X,leg.A.Y,1,1,0,0,2,1));
+  for(int n=0;n<40;n++)trial.Tick(new(leg.A.X,leg.A.Y,0,200,300,300,2,0));
+  for(int n=0;n<3;n++)trial.Tick(new(leg.A.X,leg.A.Y,1,100,0,0,2,0));
+  Check(second.Flights.Single().Status=="Unterwegs","Touch-and-Go");
+  for(int n=0;n<20;n++)trial.Tick(new(leg.A.X,leg.A.Y,0,200,300,300,2,0));
+  Check(second.Flights.Single().Seconds==60,"Pause ohne zusätzliche Zeit");
+  var reload=new Store(path);Check(reload.Match(reload.Tours.First()).Count==2,"Neustart");
+ }
+ public static void Demo(Store s){
+  lock(s){
+   if(s.Flights.Count>0)return;
+   var r=new Recorder(s);foreach(var l in s.Tours.First().Legs.Take(2)){Fly(r,l);r.Reset();}
+   foreach(var f in s.Flights){f.Start=f.Start.AddMinutes(-30);f.Note="Simulierter Testflug";s.Save(f);}
+  }
+ }
+}

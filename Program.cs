@@ -1,0 +1,120 @@
+using System.Net;
+using System.Net.Sockets;
+using System.Text.Json;
+using System.Text.RegularExpressions;
+
+class Program {
+ [STAThread]
+ static void Main(string[] args){
+  if(args.Contains("--test")){Replay.Test();return;}
+  using var single=new Mutex(true,"WorldTourPilot-05"+(args.Contains("--demo")?Environment.ProcessId.ToString():""),out var first);
+  if(!first)return;
+  var root=Environment.GetEnvironmentVariable("WORLDTOURPILOT_DATA");
+  if(string.IsNullOrWhiteSpace(root))root=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),"WorldTourPilot");
+  var store=new Store(root);
+  var rec=new Recorder(store);
+  var home=AppContext.BaseDirectory;
+  var statics=Directory.Exists(Path.Combine(home,"wwwroot"))?Path.Combine(home,"wwwroot"):Path.GetFullPath("wwwroot");
+  var builder=WebApplication.CreateBuilder(new WebApplicationOptions{ContentRootPath=home,WebRootPath=statics});
+  var ip=store.Options.Lan?IPAddress.Any:IPAddress.Loopback;
+  int port=store.Options.Port;
+  while(true){
+   try{using var test=new TcpListener(ip,port);test.Start();break;}
+   catch(SocketException){port=port>=65535?18766:port+1;}
+  }
+  var url=$"http://127.0.0.1:{port}/";
+  builder.WebHost.UseUrls($"http://{ip}:{port}");
+  var app=builder.Build();
+  var token=Convert.ToHexString(System.Security.Cryptography.RandomNumberGenerator.GetBytes(12));
+  bool Local(HttpContext c)=>IPAddress.IsLoopback(c.Connection.RemoteIpAddress!);
+  app.Use(async(c,next)=>{
+   var host=c.Request.Host.Host;
+   if(host!="localhost"&&!IPAddress.TryParse(host,out _)){c.Response.StatusCode=403;return;}
+   if(c.Request.Method=="POST"&&c.Request.Headers["X-WTP"]!="1"){c.Response.StatusCode=403;return;}
+   if(!Local(c)&&c.Request.Path.StartsWithSegments("/api")&&c.Request.Headers["X-Key"]!=token&&c.Request.Cookies["wtp"]!=token){c.Response.StatusCode=401;return;}
+   if(!Local(c)&&c.Request.Headers["X-Key"]==token)c.Response.Cookies.Append("wtp",token,new(){HttpOnly=true,SameSite=SameSiteMode.Strict});
+   await next();
+  });
+  app.UseDefaultFiles();app.UseStaticFiles();
+  app.MapGet("/api/state",(HttpContext c)=>{
+   lock(store){
+    var t=store.Tours.First(x=>x.Id==store.Active);
+    var matches=store.Match(t);
+    return Results.Text(JsonSerializer.Serialize(new{store.Tours,store.Active,store.Flights,matches,
+     live=rec.Current,rec.Position,rec.Status,rec.Hint,rec.PhotoStatus,rec.PlanStatus,port,
+     root=Local(c)?root:"",key=Local(c)&&store.Options.Lan?token:"",settings=Local(c)?store.Options:null,
+     airports=store.Airports.Count},Store.Json),"application/json");
+   }
+  });
+  app.MapGet("/api/photo/{kind}/{file}",(string kind,string file)=>{
+   if(!Regex.IsMatch(file,@"^[a-zA-Z0-9_-]+\.jpg$"))return Results.BadRequest();
+   var path=store.PathOf(kind=="thumb"?"Thumbnails":"Photos",file);
+   return File.Exists(path)?Results.File(path,"image/jpeg"):Results.NotFound();
+  });
+  app.MapGet("/api/airport/{code}",(string code)=>{lock(store)return Results.Json(store.Airports.GetValueOrDefault(code));});
+  app.MapPost("/api/settings",(Settings s,HttpContext c)=>{
+   if(!Local(c)||s.Port is <1024 or >65535||!Regex.IsMatch(s.Pilot??"x","^[0-9]{0,15}$"))return Results.BadRequest();
+   lock(store){store.Write("settings",s);store.Options=s;}return Results.Ok();
+  });
+  app.MapPost("/api/active/{id}",(string id)=>{
+   lock(store){
+    if(!store.Tours.Any(t=>t.Id==id))return Results.BadRequest();
+    store.Active=id;store.Write("active",id);return Results.Ok();
+   }
+  });
+  app.MapPost("/api/tour",(Tour t)=>{
+   lock(store){
+    bool Valid(Airport a)=>a!=null&&Regex.IsMatch(a.Code??"","^[A-Z0-9-]{2,10}$")&&Math.Abs(a.X)<=90&&Math.Abs(a.Y)<=180;
+    if(string.IsNullOrWhiteSpace(t.Name)||t.Legs==null||t.Legs.Count is 0 or >500||
+     t.Legs.Any(l=>l==null||!Valid(l.A)||!Valid(l.B)||l.Tip==null||l.Poi==null||l.Url==null))return Results.BadRequest();
+    var old=store.Tours.Find(x=>x.Id==t.Id);
+    var id=old?.Id??Guid.NewGuid().ToString("N");
+    var used=new HashSet<string>();
+    var legs=t.Legs.Select(l=>l with{Id=old?.Legs.Any(a=>a.Id==l.Id&&a.A.Code==l.A.Code&&a.B.Code==l.B.Code)==true&&used.Add(l.Id)?l.Id:Guid.NewGuid().ToString("N")}).ToList();
+    store.PutTour(new(id,t.Name,legs));store.Active=id;store.Write("active",id);
+    return Results.Ok();
+   }
+  });
+  app.MapPost("/api/edit/{id}",(string id,JsonElement edit)=>{
+   lock(store){
+    var f=store.Flights.Find(x=>x.Id==id);
+    if(f==null)return Results.NotFound();
+    string Field(string k)=>edit.TryGetProperty(k,out var v)?v.GetString()??"":"";
+    if(edit.TryGetProperty("note",out _))f.Note=Field("note");
+    if(edit.TryGetProperty("star",out var star))f.Star=star.GetBoolean();
+    if(f.Photos.Any(p=>p.File==Field("cover")))f.Cover=Field("cover");
+    string fav=Field("favorite");
+    if(f.Photos.Any(p=>p.File==fav)&&!f.Favorites.Remove(fav))f.Favorites.Add(fav);
+    if(edit.TryGetProperty("link",out _)){
+     var t=store.Tours.First(x=>x.Id==store.Active);
+     var leg=Field("link");
+     if(leg!=""&&!t.Legs.Any(l=>l.Id==leg))return Results.BadRequest();
+     foreach(var other in store.Flights)if(other.Links.Remove(leg))store.Save(other);
+     foreach(var l in t.Legs){
+      f.Links.Remove(l.Id);
+      if(!f.Ignore.Contains(l.Id))f.Ignore.Add(l.Id);
+     }
+     if(leg!=""){f.Links.Add(leg);f.Ignore.Remove(leg);}
+    }
+    store.Save(f);return Results.Ok();
+   }
+  });
+  app.MapPost("/api/photo",()=>{lock(store)rec.Photo("Favorit");return Results.Ok();});
+  app.Start();
+  store.Log(url);
+  _=Task.Run(async()=>{
+   try{await store.LoadAirports();}catch(Exception ex){store.Log(ex.Message);}
+   while(true){await Task.Delay(TimeSpan.FromMinutes(30));try{store.Backup();}catch(Exception ex){store.Log(ex.Message);}}
+  });
+#if WINDOWS
+  ApplicationConfiguration.Initialize();
+  var desktop=new Desktop(store,rec);
+  _=Task.Run(()=>Sim.Run(store,rec));
+  desktop.Run(url);
+  app.StopAsync().GetAwaiter().GetResult();
+#else
+  if(args.Contains("--demo"))Replay.Demo(store);
+  app.WaitForShutdown();
+#endif
+ }
+}

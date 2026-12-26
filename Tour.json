@@ -1,0 +1,1488 @@
+{
+  "id": "world",
+  "name": "D-ASTI · Einmal um die Welt",
+  "legs": [
+    {
+      "id": "wt001",
+      "a": {
+        "code": "EDDM",
+        "name": "München",
+        "x": 48.3538,
+        "y": 11.7861,
+        "country": "DE"
+      },
+      "b": {
+        "code": "LIPZ",
+        "name": "Venedig",
+        "x": 45.5053,
+        "y": 12.3519,
+        "country": "IT"
+      },
+      "nm": 172,
+      "minutes": 55,
+      "tip": "Morgens über die Alpen, dann die Lagune und ihre Inseln im Gegenlicht.",
+      "poi": "Markusplatz",
+      "lat": 45.434,
+      "lon": 12.338,
+      "month": "Mai",
+      "addon": "World Update IX",
+      "url": "https://www.flightsimulator.com/release-notes-1-25-9-0-world-update-ix-italy-now-available/"
+    },
+    {
+      "id": "wt002",
+      "a": {
+        "code": "LIPZ",
+        "name": "Venedig",
+        "x": 45.5053,
+        "y": 12.3519,
+        "country": "IT"
+      },
+      "b": {
+        "code": "LDDU",
+        "name": "Dubrovnik",
+        "x": 42.56225,
+        "y": 18.26554,
+        "country": "HR"
+      },
+      "nm": 311,
+      "minutes": 75,
+      "tip": "Nachmittags die dalmatinische Inselkette entlang. Links liegt das Küstengebirge.",
+      "poi": "Altstadt Dubrovnik",
+      "lat": 42.641,
+      "lon": 18.108,
+      "month": "Juni",
+      "addon": "World Update XIV",
+      "url": "https://www.flightsimulator.com/microsoft-flight-simulator-releases-world-update-xiv-central-eastern-europe/"
+    },
+    {
+      "id": "wt003",
+      "a": {
+        "code": "LDDU",
+        "name": "Dubrovnik",
+        "x": 42.56225,
+        "y": 18.26554,
+        "country": "HR"
+      },
+      "b": {
+        "code": "LGKR",
+        "name": "Korfu",
+        "x": 39.60145,
+        "y": 19.91218,
+        "country": "GR"
+      },
+      "nm": 193,
+      "minutes": 60,
+      "tip": "Bei Südanflug auf 34 liegen Mäuseinsel und Kloster direkt vor der Schwelle.",
+      "poi": "Mäuseinsel",
+      "lat": 39.586,
+      "lon": 19.918,
+      "month": "Mai",
+      "addon": "MSFS 2020 · Szenerien suchen",
+      "url": "https://flightsim.to/search/LGKR"
+    },
+    {
+      "id": "wt004",
+      "a": {
+        "code": "LGKR",
+        "name": "Korfu",
+        "x": 39.60145,
+        "y": 19.91218,
+        "country": "GR"
+      },
+      "b": {
+        "code": "LGSR",
+        "name": "Santorin",
+        "x": 36.40004,
+        "y": 25.47864,
+        "country": "GR"
+      },
+      "nm": 326,
+      "minutes": 75,
+      "tip": "Am späten Nachmittag die halbmondförmige Caldera westlich des Airports suchen.",
+      "poi": "Nea Kameni",
+      "lat": 36.403,
+      "lon": 25.398,
+      "month": "Mai",
+      "addon": "LGSR · Flughafenszenerie auf Flightsim.to",
+      "url": "https://flightsim.to/addon/95258/lgsr-santorini-airport-greece"
+    },
+    {
+      "id": "wt005",
+      "a": {
+        "code": "LGSR",
+        "name": "Santorin",
+        "x": 36.40004,
+        "y": 25.47864,
+        "country": "GR"
+      },
+      "b": {
+        "code": "HECA",
+        "name": "Kairo",
+        "x": 30.11153,
+        "y": 31.39669,
+        "country": "EG"
+      },
+      "nm": 480,
+      "minutes": 95,
+      "tip": "Kurz vor Sonnenuntergang den Übergang vom grünen Niltal zur Wüste beobachten. Gizeh liegt südwestlich der Stadt.",
+      "poi": "Pyramiden von Gizeh",
+      "lat": 29.979,
+      "lon": 31.134,
+      "month": "November",
+      "addon": "HECA · Terminalbeleuchtung",
+      "url": "https://flightsim.to/addon/33607/heca-cairo-international-terminal-lights-improvments"
+    },
+    {
+      "id": "wt006",
+      "a": {
+        "code": "HECA",
+        "name": "Kairo",
+        "x": 30.11153,
+        "y": 31.39669,
+        "country": "EG"
+      },
+      "b": {
+        "code": "HELX",
+        "name": "Luxor",
+        "x": 25.67102,
+        "y": 32.70645,
+        "country": "EG"
+      },
+      "nm": 276,
+      "minutes": 70,
+      "tip": "Morgens den Nil als grünes Band verfolgen. Am Westufer liegen die Berge des Tals der Könige.",
+      "poi": "Tal der Könige",
+      "lat": 25.74,
+      "lon": 32.602,
+      "month": "November",
+      "addon": "HELX · Flughafenszenerie auf Flightsim.to",
+      "url": "https://flightsim.to/addon/21276/luxor-international-airport-helx/"
+    },
+    {
+      "id": "wt007",
+      "a": {
+        "code": "HELX",
+        "name": "Luxor",
+        "x": 25.67102,
+        "y": 32.70645,
+        "country": "EG"
+      },
+      "b": {
+        "code": "HKJK",
+        "name": "Nairobi",
+        "x": -1.31889,
+        "y": 36.92823,
+        "country": "KE"
+      },
+      "nm": 1639,
+      "minutes": 255,
+      "tip": "Den langen Flug so legen, dass du am Nachmittag das Hochland Kenias erreichst.",
+      "poi": "Mount Kenya",
+      "lat": -0.152,
+      "lon": 37.308,
+      "month": "Januar",
+      "addon": "MSFS 2020 · Szenerien suchen",
+      "url": "https://flightsim.to/search/HKJK"
+    },
+    {
+      "id": "wt008",
+      "a": {
+        "code": "HKJK",
+        "name": "Nairobi",
+        "x": -1.31889,
+        "y": 36.92823,
+        "country": "KE"
+      },
+      "b": {
+        "code": "HTKJ",
+        "name": "Kilimandscharo",
+        "x": -3.42705,
+        "y": 37.07353,
+        "country": "TZ"
+      },
+      "nm": 127,
+      "minutes": 50,
+      "tip": "Früh starten, bevor sich Quellwolken bilden. Der Gipfel liegt nördlich des Zielflughafens.",
+      "poi": "Kilimandscharo",
+      "lat": -3.076,
+      "lon": 37.353,
+      "month": "Januar",
+      "addon": "MSFS 2020 · Szenerien suchen",
+      "url": "https://flightsim.to/search/HTKJ"
+    },
+    {
+      "id": "wt009",
+      "a": {
+        "code": "HTKJ",
+        "name": "Kilimandscharo",
+        "x": -3.42705,
+        "y": 37.07353,
+        "country": "TZ"
+      },
+      "b": {
+        "code": "HTZA",
+        "name": "Sansibar",
+        "x": -6.22202,
+        "y": 39.2249,
+        "country": "TZ"
+      },
+      "nm": 211,
+      "minutes": 60,
+      "tip": "Mittags leuchten die Sandbänke vor der Küste. Beim Abflug noch einmal zurück zum Kilimandscharo schauen.",
+      "poi": "Stone Town",
+      "lat": -6.162,
+      "lon": 39.188,
+      "month": "Juli",
+      "addon": "HTZA · Flughafenszenerie auf Flightsim.to",
+      "url": "https://flightsim.to/addon/4780/htza-zanzibar"
+    },
+    {
+      "id": "wt010",
+      "a": {
+        "code": "HTZA",
+        "name": "Sansibar",
+        "x": -6.22202,
+        "y": 39.2249,
+        "country": "TZ"
+      },
+      "b": {
+        "code": "FSIA",
+        "name": "Mahé",
+        "x": -4.67434,
+        "y": 55.5218,
+        "country": "SC"
+      },
+      "nm": 979,
+      "minutes": 165,
+      "tip": "Bei Tageslicht die Granitberge direkt neben der Küstenbahn ins Bild nehmen.",
+      "poi": "Morne Seychellois",
+      "lat": -4.647,
+      "lon": 55.438,
+      "month": "April",
+      "addon": "MSFS 2020 · Szenerien suchen",
+      "url": "https://flightsim.to/search/FSIA"
+    },
+    {
+      "id": "wt011",
+      "a": {
+        "code": "FSIA",
+        "name": "Mahé",
+        "x": -4.67434,
+        "y": 55.5218,
+        "country": "SC"
+      },
+      "b": {
+        "code": "VRMM",
+        "name": "Malé",
+        "x": 4.19183,
+        "y": 73.5291,
+        "country": "MV"
+      },
+      "nm": 1204,
+      "minutes": 195,
+      "tip": "Zur Mittagszeit die Atollringe suchen. Für ein Foto die Bahn und die eng bebaute Nachbarinsel zusammen einfangen.",
+      "poi": "Malé",
+      "lat": 4.175,
+      "lon": 73.51,
+      "month": "Februar",
+      "addon": "MSFS 2020 · Szenerien suchen",
+      "url": "https://flightsim.to/search/VRMM"
+    },
+    {
+      "id": "wt012",
+      "a": {
+        "code": "VRMM",
+        "name": "Malé",
+        "x": 4.19183,
+        "y": 73.5291,
+        "country": "MV"
+      },
+      "b": {
+        "code": "VOCI",
+        "name": "Kochi",
+        "x": 10.15105,
+        "y": 76.40084,
+        "country": "IN"
+      },
+      "nm": 397,
+      "minutes": 85,
+      "tip": "Nachmittags über die Lagunen und Wasserwege von Kerala.",
+      "poi": "Vembanadsee",
+      "lat": 9.6,
+      "lon": 76.4,
+      "month": "Januar",
+      "addon": "MSFS 2020 · Szenerien suchen",
+      "url": "https://flightsim.to/search/VOCI"
+    },
+    {
+      "id": "wt013",
+      "a": {
+        "code": "VOCI",
+        "name": "Kochi",
+        "x": 10.15105,
+        "y": 76.40084,
+        "country": "IN"
+      },
+      "b": {
+        "code": "VNKT",
+        "name": "Kathmandu",
+        "x": 27.6966,
+        "y": 85.3591,
+        "country": "NP"
+      },
+      "nm": 1169,
+      "minutes": 190,
+      "tip": "Bei klarer Morgensicht ins Becken von Kathmandu. Den Sinkflug schon vor dem Gebirgsrand vorbereiten.",
+      "poi": "Boudhanath",
+      "lat": 27.722,
+      "lon": 85.362,
+      "month": "Oktober",
+      "addon": "Himalaya Mesh · Payware",
+      "url": "https://orbxdirect.com/product/as-himalaya-mesh"
+    },
+    {
+      "id": "wt014",
+      "a": {
+        "code": "VNKT",
+        "name": "Kathmandu",
+        "x": 27.6966,
+        "y": 85.3591,
+        "country": "NP"
+      },
+      "b": {
+        "code": "VQPR",
+        "name": "Paro",
+        "x": 27.4032,
+        "y": 89.4246,
+        "country": "BT"
+      },
+      "nm": 217,
+      "minutes": 60,
+      "tip": "Nur als Spezialetappe bei klarer Sicht. Bei östlichem Kurs südlich des Everest nach links schauen. Für den Sichtanflug im Tal vorher separat üben.",
+      "poi": "Mount Everest",
+      "lat": 27.988,
+      "lon": 86.925,
+      "month": "Oktober",
+      "addon": "Himalaya Mesh · Payware",
+      "url": "https://orbxdirect.com/product/as-himalaya-mesh"
+    },
+    {
+      "id": "wt015",
+      "a": {
+        "code": "VQPR",
+        "name": "Paro",
+        "x": 27.4032,
+        "y": 89.4246,
+        "country": "BT"
+      },
+      "b": {
+        "code": "VEGT",
+        "name": "Guwahati",
+        "x": 26.10665,
+        "y": 91.58523,
+        "country": "IN"
+      },
+      "nm": 140,
+      "minutes": 50,
+      "tip": "Morgens aus dem engen Tal ins breite Flussbett des Brahmaputra. Die Ankunft schon vor dem Start vorbereiten.",
+      "poi": "Brahmaputra bei Guwahati",
+      "lat": 26.19,
+      "lon": 91.73,
+      "month": "November",
+      "addon": "VEGT · Flughafenszenerie auf Flightsim.to",
+      "url": "https://flightsim.to/addon/85987/guwahati-airport-vegt"
+    },
+    {
+      "id": "wt016",
+      "a": {
+        "code": "VEGT",
+        "name": "Guwahati",
+        "x": 26.10665,
+        "y": 91.58523,
+        "country": "IN"
+      },
+      "b": {
+        "code": "VHHH",
+        "name": "Hongkong",
+        "x": 22.31184,
+        "y": 113.91486,
+        "country": "HK"
+      },
+      "nm": 1242,
+      "minutes": 200,
+      "tip": "In der blauen Stunde zwischen Lantau und dem Perlflussdelta ankommen. Die Skyline liegt östlich des Airports.",
+      "poi": "Victoria Peak",
+      "lat": 22.275,
+      "lon": 114.145,
+      "month": "November",
+      "addon": "MSFS 2020 · Szenerien suchen",
+      "url": "https://flightsim.to/search/VHHH"
+    },
+    {
+      "id": "wt017",
+      "a": {
+        "code": "VHHH",
+        "name": "Hongkong",
+        "x": 22.31184,
+        "y": 113.91486,
+        "country": "HK"
+      },
+      "b": {
+        "code": "VVDN",
+        "name": "Đà Nẵng",
+        "x": 16.0439,
+        "y": 108.199,
+        "country": "VN"
+      },
+      "nm": 496,
+      "minutes": 100,
+      "tip": "Morgens die Bucht und die Halbinsel Sơn Trà am nördlichen Stadtrand suchen.",
+      "poi": "Sơn Trà",
+      "lat": 16.12,
+      "lon": 108.27,
+      "month": "März",
+      "addon": "MSFS 2020 · Szenerien suchen",
+      "url": "https://flightsim.to/search/VVDN"
+    },
+    {
+      "id": "wt018",
+      "a": {
+        "code": "VVDN",
+        "name": "Đà Nẵng",
+        "x": 16.0439,
+        "y": 108.199,
+        "country": "VN"
+      },
+      "b": {
+        "code": "VTSP",
+        "name": "Phuket",
+        "x": 8.11326,
+        "y": 98.3174,
+        "country": "TH"
+      },
+      "nm": 750,
+      "minutes": 135,
+      "tip": "Nachmittags über der Phang-Nga-Bucht nach den Kalkinseln Ausschau halten.",
+      "poi": "Ko Tapu",
+      "lat": 8.275,
+      "lon": 98.501,
+      "month": "Februar",
+      "addon": "VTSP · Phuket · Payware",
+      "url": "https://orbxdirect.com/product/vtsp-msfs"
+    },
+    {
+      "id": "wt019",
+      "a": {
+        "code": "VTSP",
+        "name": "Phuket",
+        "x": 8.11326,
+        "y": 98.3174,
+        "country": "TH"
+      },
+      "b": {
+        "code": "WSSS",
+        "name": "Singapur",
+        "x": 1.35019,
+        "y": 103.994,
+        "country": "SG"
+      },
+      "nm": 528,
+      "minutes": 105,
+      "tip": "Bei Dämmerung die Lichter der Schiffe vor der Küste zählen.",
+      "poi": "Marina Bay",
+      "lat": 1.284,
+      "lon": 103.86,
+      "month": "Februar",
+      "addon": "MSFS 2020 · Szenerien suchen",
+      "url": "https://flightsim.to/search/WSSS"
+    },
+    {
+      "id": "wt020",
+      "a": {
+        "code": "WSSS",
+        "name": "Singapur",
+        "x": 1.35019,
+        "y": 103.994,
+        "country": "SG"
+      },
+      "b": {
+        "code": "WADD",
+        "name": "Bali",
+        "x": -8.74841,
+        "y": 115.16712,
+        "country": "ID"
+      },
+      "nm": 903,
+      "minutes": 155,
+      "tip": "Bei klarem Morgenlicht nach den Vulkanen im Inselinneren schauen. Die Bahn reicht ins Meer.",
+      "poi": "Gunung Agung",
+      "lat": -8.343,
+      "lon": 115.508,
+      "month": "August",
+      "addon": "MSFS 2020 · Szenerien suchen",
+      "url": "https://flightsim.to/search/WADD"
+    },
+    {
+      "id": "wt021",
+      "a": {
+        "code": "WADD",
+        "name": "Bali",
+        "x": -8.74841,
+        "y": 115.16712,
+        "country": "ID"
+      },
+      "b": {
+        "code": "YPDN",
+        "name": "Darwin",
+        "x": -12.41497,
+        "y": 130.88185,
+        "country": "AU"
+      },
+      "nm": 953,
+      "minutes": 160,
+      "tip": "Bei tief stehender Sonne die verzweigten Gezeitenarme im Hafen suchen.",
+      "poi": "Darwin Harbour",
+      "lat": -12.49,
+      "lon": 130.82,
+      "month": "Juli",
+      "addon": "World Update VII",
+      "url": "https://www.flightsimulator.com/release-notes-1-22-2-0-world-update-vii-australia-now-available/"
+    },
+    {
+      "id": "wt022",
+      "a": {
+        "code": "YPDN",
+        "name": "Darwin",
+        "x": -12.41497,
+        "y": 130.88185,
+        "country": "AU"
+      },
+      "b": {
+        "code": "YBAS",
+        "name": "Alice Springs",
+        "x": -23.80659,
+        "y": 133.90343,
+        "country": "AU"
+      },
+      "nm": 706,
+      "minutes": 130,
+      "tip": "Zur goldenen Stunde zeichnen sich die parallelen Bergketten der MacDonnell Ranges ab.",
+      "poi": "Heavitree Gap",
+      "lat": -23.73,
+      "lon": 133.87,
+      "month": "Mai",
+      "addon": "World Update VII",
+      "url": "https://www.flightsimulator.com/release-notes-1-22-2-0-world-update-vii-australia-now-available/"
+    },
+    {
+      "id": "wt023",
+      "a": {
+        "code": "YBAS",
+        "name": "Alice Springs",
+        "x": -23.80659,
+        "y": 133.90343,
+        "country": "AU"
+      },
+      "b": {
+        "code": "YAYE",
+        "name": "Yulara",
+        "x": -25.18591,
+        "y": 130.97703,
+        "country": "AU"
+      },
+      "nm": 180,
+      "minutes": 55,
+      "tip": "Kurz vor Sonnenuntergang landen. Uluṟu liegt südöstlich des Airports, Kata Tjuṯa im Westen.",
+      "poi": "Uluṟu",
+      "lat": -25.345,
+      "lon": 131.036,
+      "month": "Mai",
+      "addon": "World Update VII",
+      "url": "https://www.flightsimulator.com/release-notes-1-22-2-0-world-update-vii-australia-now-available/"
+    },
+    {
+      "id": "wt024",
+      "a": {
+        "code": "YAYE",
+        "name": "Yulara",
+        "x": -25.18591,
+        "y": 130.97703,
+        "country": "AU"
+      },
+      "b": {
+        "code": "YSSY",
+        "name": "Sydney",
+        "x": -33.9461,
+        "y": 151.177,
+        "country": "AU"
+      },
+      "nm": 1176,
+      "minutes": 190,
+      "tip": "Am späten Nachmittag Hafen und Opernhaus nordöstlich des Flughafens suchen.",
+      "poi": "Opernhaus",
+      "lat": -33.857,
+      "lon": 151.215,
+      "month": "Oktober",
+      "addon": "World Update VII",
+      "url": "https://www.flightsimulator.com/release-notes-1-22-2-0-world-update-vii-australia-now-available/"
+    },
+    {
+      "id": "wt025",
+      "a": {
+        "code": "YSSY",
+        "name": "Sydney",
+        "x": -33.9461,
+        "y": 151.177,
+        "country": "AU"
+      },
+      "b": {
+        "code": "NZQN",
+        "name": "Queenstown",
+        "x": -45.0192,
+        "y": 168.74638,
+        "country": "NZ"
+      },
+      "nm": 1047,
+      "minutes": 175,
+      "tip": "Bei klarer Sicht über die Südalpen zum Lake Wakatipu. Anflugverfahren vorab auf Unterstützung im FBW prüfen.",
+      "poi": "Lake Wakatipu",
+      "lat": -45.08,
+      "lon": 168.53,
+      "month": "Februar",
+      "addon": "World Update XII",
+      "url": "https://www.flightsimulator.com/world-update-xii-new-zealand-now-available/"
+    },
+    {
+      "id": "wt026",
+      "a": {
+        "code": "NZQN",
+        "name": "Queenstown",
+        "x": -45.0192,
+        "y": 168.74638,
+        "country": "NZ"
+      },
+      "b": {
+        "code": "NZWN",
+        "name": "Wellington",
+        "x": -41.32684,
+        "y": 174.80686,
+        "country": "NZ"
+      },
+      "nm": 346,
+      "minutes": 80,
+      "tip": "Bei Tageslicht über die Cookstraße. Die Landebahn liegt zwischen zwei Buchten.",
+      "poi": "Wellington Harbour",
+      "lat": -41.27,
+      "lon": 174.84,
+      "month": "Februar",
+      "addon": "World Update XII",
+      "url": "https://www.flightsimulator.com/world-update-xii-new-zealand-now-available/"
+    },
+    {
+      "id": "wt027",
+      "a": {
+        "code": "NZWN",
+        "name": "Wellington",
+        "x": -41.32684,
+        "y": 174.80686,
+        "country": "NZ"
+      },
+      "b": {
+        "code": "NZAA",
+        "name": "Auckland",
+        "x": -37.01199,
+        "y": 174.78633,
+        "country": "NZ"
+      },
+      "nm": 259,
+      "minutes": 65,
+      "tip": "Am Nachmittag die schmale Landbrücke zwischen den beiden Häfen erkennen.",
+      "poi": "Rangitoto",
+      "lat": -36.79,
+      "lon": 174.86,
+      "month": "Februar",
+      "addon": "World Update XII",
+      "url": "https://www.flightsimulator.com/world-update-xii-new-zealand-now-available/"
+    },
+    {
+      "id": "wt028",
+      "a": {
+        "code": "NZAA",
+        "name": "Auckland",
+        "x": -37.01199,
+        "y": 174.78633,
+        "country": "NZ"
+      },
+      "b": {
+        "code": "NFFN",
+        "name": "Nadi",
+        "x": -17.76182,
+        "y": 177.43784,
+        "country": "FJ"
+      },
+      "nm": 1164,
+      "minutes": 190,
+      "tip": "Mittags auf die Riffe der Mamanuca-Inseln vor der Westküste achten.",
+      "poi": "Mamanuca-Inseln",
+      "lat": -17.68,
+      "lon": 177.1,
+      "month": "Juli",
+      "addon": "NFFN · Flughafenszenerie auf Flightsim.to",
+      "url": "https://flightsim.to/addon/40858/nadi-international-fiji-nffn"
+    },
+    {
+      "id": "wt029",
+      "a": {
+        "code": "NFFN",
+        "name": "Nadi",
+        "x": -17.76182,
+        "y": 177.43784,
+        "country": "FJ"
+      },
+      "b": {
+        "code": "NSTU",
+        "name": "Pago Pago",
+        "x": -14.331,
+        "y": -170.71001,
+        "country": "AS"
+      },
+      "nm": 714,
+      "minutes": 130,
+      "tip": "Bei Tageslicht an die zerklüftete Vulkaninsel heranfliegen. Beim Datumswechsel die Ortszeit prüfen.",
+      "poi": "Pago Pago Harbour",
+      "lat": -14.28,
+      "lon": -170.69,
+      "month": "August",
+      "addon": "NSTU · Flughafenszenerie auf Flightsim.to",
+      "url": "https://flightsim.to/addon/42879/pago-pago-nstu"
+    },
+    {
+      "id": "wt030",
+      "a": {
+        "code": "NSTU",
+        "name": "Pago Pago",
+        "x": -14.331,
+        "y": -170.71001,
+        "country": "AS"
+      },
+      "b": {
+        "code": "PHTO",
+        "name": "Hilo",
+        "x": 19.72135,
+        "y": -155.04543,
+        "country": "US"
+      },
+      "nm": 2244,
+      "minutes": 340,
+      "tip": "Lange Ozeanetappe. Am Morgen auf Big Island ankommen und die Vulkanhänge über der Küste suchen.",
+      "poi": "Mauna Kea",
+      "lat": 19.82,
+      "lon": -155.47,
+      "month": "Mai",
+      "addon": "World Update X",
+      "url": "https://www.flightsimulator.com/release-notes-1-26-5-0-world-update-x-usa-now-available/"
+    },
+    {
+      "id": "wt031",
+      "a": {
+        "code": "PHTO",
+        "name": "Hilo",
+        "x": 19.72135,
+        "y": -155.04543,
+        "country": "US"
+      },
+      "b": {
+        "code": "PHNL",
+        "name": "Honolulu",
+        "x": 21.31839,
+        "y": -157.92567,
+        "country": "US"
+      },
+      "nm": 188,
+      "minutes": 60,
+      "tip": "Nachmittags entlang der Inselkette. Diamond Head und Waikīkī liegen östlich des Flughafens.",
+      "poi": "Diamond Head",
+      "lat": 21.26,
+      "lon": -157.805,
+      "month": "Mai",
+      "addon": "World Update X",
+      "url": "https://www.flightsimulator.com/release-notes-1-26-5-0-world-update-x-usa-now-available/"
+    },
+    {
+      "id": "wt032",
+      "a": {
+        "code": "PHNL",
+        "name": "Honolulu",
+        "x": 21.31839,
+        "y": -157.92567,
+        "country": "US"
+      },
+      "b": {
+        "code": "KSFO",
+        "name": "San Francisco",
+        "x": 37.61981,
+        "y": -122.37482,
+        "country": "US"
+      },
+      "nm": 2082,
+      "minutes": 315,
+      "tip": "Ankunft am späten Nachmittag. Bei Anflug auf die 28er führt das Finale über die Bucht.",
+      "poi": "Golden Gate Bridge",
+      "lat": 37.82,
+      "lon": -122.48,
+      "month": "Oktober",
+      "addon": "World Update X",
+      "url": "https://www.flightsimulator.com/release-notes-1-26-5-0-world-update-x-usa-now-available/"
+    },
+    {
+      "id": "wt033",
+      "a": {
+        "code": "KSFO",
+        "name": "San Francisco",
+        "x": 37.61981,
+        "y": -122.37482,
+        "country": "US"
+      },
+      "b": {
+        "code": "KLAS",
+        "name": "Las Vegas",
+        "x": 36.08336,
+        "y": -115.15182,
+        "country": "US"
+      },
+      "nm": 359,
+      "minutes": 80,
+      "tip": "Zur blauen Stunde landen. Der Strip beginnt gleich nordwestlich des Flughafens.",
+      "poi": "Las Vegas Strip",
+      "lat": 36.114,
+      "lon": -115.173,
+      "month": "Oktober",
+      "addon": "World Update X",
+      "url": "https://www.flightsimulator.com/release-notes-1-26-5-0-world-update-x-usa-now-available/"
+    },
+    {
+      "id": "wt034",
+      "a": {
+        "code": "KLAS",
+        "name": "Las Vegas",
+        "x": 36.08336,
+        "y": -115.15182,
+        "country": "US"
+      },
+      "b": {
+        "code": "KDEN",
+        "name": "Denver",
+        "x": 39.86003,
+        "y": -104.67379,
+        "country": "US"
+      },
+      "nm": 545,
+      "minutes": 105,
+      "tip": "Bei Tageslicht die schneebedeckten Rockies überqueren. Der Flughafen liegt bereits in der Ebene.",
+      "poi": "Mount Blue Sky",
+      "lat": 39.588,
+      "lon": -105.643,
+      "month": "September",
+      "addon": "World Update X",
+      "url": "https://www.flightsimulator.com/release-notes-1-26-5-0-world-update-x-usa-now-available/"
+    },
+    {
+      "id": "wt035",
+      "a": {
+        "code": "KDEN",
+        "name": "Denver",
+        "x": 39.86003,
+        "y": -104.67379,
+        "country": "US"
+      },
+      "b": {
+        "code": "MMMX",
+        "name": "Mexiko-Stadt",
+        "x": 19.43582,
+        "y": -99.07033,
+        "country": "MX"
+      },
+      "nm": 1260,
+      "minutes": 205,
+      "tip": "Bei klarer Morgensicht die Vulkane östlich des Hochbeckens suchen. Platzhöhe bei der Leistung beachten.",
+      "poi": "Popocatépetl",
+      "lat": 19.023,
+      "lon": -98.622,
+      "month": "Februar",
+      "addon": "MSFS 2020 · Szenerien suchen",
+      "url": "https://flightsim.to/search/MMMX"
+    },
+    {
+      "id": "wt036",
+      "a": {
+        "code": "MMMX",
+        "name": "Mexiko-Stadt",
+        "x": 19.43582,
+        "y": -99.07033,
+        "country": "MX"
+      },
+      "b": {
+        "code": "MROC",
+        "name": "San José",
+        "x": 9.99386,
+        "y": -84.2088,
+        "country": "CR"
+      },
+      "nm": 1031,
+      "minutes": 175,
+      "tip": "Am Morgen über die grünen Bergrücken ins Zentraltal von Costa Rica.",
+      "poi": "Vulkan Poás",
+      "lat": 10.2,
+      "lon": -84.23,
+      "month": "Februar",
+      "addon": "MROC · Flughafenszenerie auf Flightsim.to",
+      "url": "https://flightsim.to/addon/4619/mroc-"
+    },
+    {
+      "id": "wt037",
+      "a": {
+        "code": "MROC",
+        "name": "San José",
+        "x": 9.99386,
+        "y": -84.2088,
+        "country": "CR"
+      },
+      "b": {
+        "code": "SEQM",
+        "name": "Quito",
+        "x": -0.1254,
+        "y": -78.35431,
+        "country": "EC"
+      },
+      "nm": 701,
+      "minutes": 130,
+      "tip": "Früh zwischen den Andenvulkanen ankommen. Der Flughafen liegt auf einem Hochplateau.",
+      "poi": "Cotopaxi",
+      "lat": -0.68,
+      "lon": -78.44,
+      "month": "August",
+      "addon": "MSFS 2020 · Szenerien suchen",
+      "url": "https://flightsim.to/search/SEQM"
+    },
+    {
+      "id": "wt038",
+      "a": {
+        "code": "SEQM",
+        "name": "Quito",
+        "x": -0.1254,
+        "y": -78.35431,
+        "country": "EC"
+      },
+      "b": {
+        "code": "SPJC",
+        "name": "Lima",
+        "x": -12.0219,
+        "y": -77.11431,
+        "country": "PE"
+      },
+      "nm": 718,
+      "minutes": 130,
+      "tip": "Nachmittags den schmalen Wüstenstreifen zwischen Anden und Pazifik verfolgen.",
+      "poi": "Miraflores",
+      "lat": -12.125,
+      "lon": -77.03,
+      "month": "Februar",
+      "addon": "MSFS 2020 · Szenerien suchen",
+      "url": "https://flightsim.to/search/SPJC"
+    },
+    {
+      "id": "wt039",
+      "a": {
+        "code": "SPJC",
+        "name": "Lima",
+        "x": -12.0219,
+        "y": -77.11431,
+        "country": "PE"
+      },
+      "b": {
+        "code": "SCEL",
+        "name": "Santiago",
+        "x": -33.39025,
+        "y": -70.7947,
+        "country": "CL"
+      },
+      "nm": 1329,
+      "minutes": 215,
+      "tip": "Am späten Nachmittag beleuchtet die Sonne die Anden östlich der Stadt.",
+      "poi": "Aconcagua",
+      "lat": -32.653,
+      "lon": -70.011,
+      "month": "Januar",
+      "addon": "SCEL · 3D-Gebäude",
+      "url": "https://flightsim.to/addon/15024/scel-old-generation-3d-building-replace"
+    },
+    {
+      "id": "wt040",
+      "a": {
+        "code": "SCEL",
+        "name": "Santiago",
+        "x": -33.39025,
+        "y": -70.7947,
+        "country": "CL"
+      },
+      "b": {
+        "code": "SCCI",
+        "name": "Punta Arenas",
+        "x": -53.0026,
+        "y": -70.8546,
+        "country": "CL"
+      },
+      "nm": 1177,
+      "minutes": 190,
+      "tip": "Bei Tageslicht die patagonischen Eisfelder und Fjorde westlich der Route suchen.",
+      "poi": "Torres del Paine",
+      "lat": -50.94,
+      "lon": -73.0,
+      "month": "Januar",
+      "addon": "MSFS 2020 · Szenerien suchen",
+      "url": "https://flightsim.to/search/SCCI"
+    },
+    {
+      "id": "wt041",
+      "a": {
+        "code": "SCCI",
+        "name": "Punta Arenas",
+        "x": -53.0026,
+        "y": -70.8546,
+        "country": "CL"
+      },
+      "b": {
+        "code": "SAWH",
+        "name": "Ushuaia",
+        "x": -54.8433,
+        "y": -68.2958,
+        "country": "AR"
+      },
+      "nm": 143,
+      "minutes": 50,
+      "tip": "Bei guter Sicht über Feuerland an den Beagle-Kanal. Die Berge stehen direkt hinter der Stadt.",
+      "poi": "Beagle-Kanal",
+      "lat": -54.87,
+      "lon": -68.18,
+      "month": "Januar",
+      "addon": "MSFS 2020 · Szenerien suchen",
+      "url": "https://flightsim.to/search/SAWH"
+    },
+    {
+      "id": "wt042",
+      "a": {
+        "code": "SAWH",
+        "name": "Ushuaia",
+        "x": -54.8433,
+        "y": -68.2958,
+        "country": "AR"
+      },
+      "b": {
+        "code": "SABE",
+        "name": "Buenos Aires",
+        "x": -34.55942,
+        "y": -58.41554,
+        "country": "AR"
+      },
+      "nm": 1286,
+      "minutes": 205,
+      "tip": "In der Dämmerung an der Uferpromenade des Río de la Plata landen.",
+      "poi": "Puerto Madero",
+      "lat": -34.61,
+      "lon": -58.36,
+      "month": "November",
+      "addon": "MSFS 2020 · Szenerien suchen",
+      "url": "https://flightsim.to/search/SABE"
+    },
+    {
+      "id": "wt043",
+      "a": {
+        "code": "SABE",
+        "name": "Buenos Aires",
+        "x": -34.55942,
+        "y": -58.41554,
+        "country": "AR"
+      },
+      "b": {
+        "code": "SBGL",
+        "name": "Rio de Janeiro",
+        "x": -22.81,
+        "y": -43.25056,
+        "country": "BR"
+      },
+      "nm": 1063,
+      "minutes": 175,
+      "tip": "Am Nachmittag die Guanabara-Bucht und die lange Brücke nach Niterói suchen.",
+      "poi": "Zuckerhut",
+      "lat": -22.949,
+      "lon": -43.157,
+      "month": "Mai",
+      "addon": "MSFS 2020 · Szenerien suchen",
+      "url": "https://flightsim.to/search/SBGL"
+    },
+    {
+      "id": "wt044",
+      "a": {
+        "code": "SBGL",
+        "name": "Rio de Janeiro",
+        "x": -22.81,
+        "y": -43.25056,
+        "country": "BR"
+      },
+      "b": {
+        "code": "SBSV",
+        "name": "Salvador",
+        "x": -12.90861,
+        "y": -38.3225,
+        "country": "BR"
+      },
+      "nm": 658,
+      "minutes": 120,
+      "tip": "Zum Sonnenuntergang die große Allerheiligenbucht westlich der Stadt ansehen.",
+      "poi": "Farol da Barra",
+      "lat": -13.01,
+      "lon": -38.53,
+      "month": "Februar",
+      "addon": "MSFS 2020 · Szenerien suchen",
+      "url": "https://flightsim.to/search/SBSV"
+    },
+    {
+      "id": "wt045",
+      "a": {
+        "code": "SBSV",
+        "name": "Salvador",
+        "x": -12.90861,
+        "y": -38.3225,
+        "country": "BR"
+      },
+      "b": {
+        "code": "SBEG",
+        "name": "Manaus",
+        "x": -3.03861,
+        "y": -60.0497,
+        "country": "BR"
+      },
+      "nm": 1420,
+      "minutes": 225,
+      "tip": "Bei Tageslicht südöstlich der Stadt den Zusammenfluss von Rio Negro und Solimões suchen.",
+      "poi": "Encontro das Águas",
+      "lat": -3.14,
+      "lon": -59.9,
+      "month": "August",
+      "addon": "MSFS 2020 · Szenerien suchen",
+      "url": "https://flightsim.to/search/SBEG"
+    },
+    {
+      "id": "wt046",
+      "a": {
+        "code": "SBEG",
+        "name": "Manaus",
+        "x": -3.03861,
+        "y": -60.0497,
+        "country": "BR"
+      },
+      "b": {
+        "code": "TNCM",
+        "name": "Sint Maarten",
+        "x": 18.041,
+        "y": -63.1089,
+        "country": "SX"
+      },
+      "nm": 1279,
+      "minutes": 205,
+      "tip": "Bei Anflug auf 10 direkt über Maho Beach. Für das Strandfoto später die Drohnenkamera nutzen.",
+      "poi": "Maho Beach",
+      "lat": 18.04,
+      "lon": -63.12,
+      "month": "Februar",
+      "addon": "World Update XVI",
+      "url": "https://www.flightsimulator.com/world-update-xvi-caribbean/"
+    },
+    {
+      "id": "wt047",
+      "a": {
+        "code": "TNCM",
+        "name": "Sint Maarten",
+        "x": 18.041,
+        "y": -63.1089,
+        "country": "SX"
+      },
+      "b": {
+        "code": "KMIA",
+        "name": "Miami",
+        "x": 25.79601,
+        "y": -80.28975,
+        "country": "US"
+      },
+      "nm": 1063,
+      "minutes": 175,
+      "tip": "Mittags über die hellen Sandbänke der Bahamas, dann die Hochhäuser an der Küste.",
+      "poi": "South Beach",
+      "lat": 25.78,
+      "lon": -80.13,
+      "month": "Februar",
+      "addon": "World Update X",
+      "url": "https://www.flightsimulator.com/release-notes-1-26-5-0-world-update-x-usa-now-available/"
+    },
+    {
+      "id": "wt048",
+      "a": {
+        "code": "KMIA",
+        "name": "Miami",
+        "x": 25.79601,
+        "y": -80.28975,
+        "country": "US"
+      },
+      "b": {
+        "code": "KJFK",
+        "name": "New York",
+        "x": 40.63945,
+        "y": -73.77932,
+        "country": "US"
+      },
+      "nm": 948,
+      "minutes": 160,
+      "tip": "Zur blauen Stunde ankommen. Manhattan liegt nordwestlich von JFK.",
+      "poi": "Manhattan",
+      "lat": 40.75,
+      "lon": -73.985,
+      "month": "Oktober",
+      "addon": "World Update X",
+      "url": "https://www.flightsimulator.com/release-notes-1-26-5-0-world-update-x-usa-now-available/"
+    },
+    {
+      "id": "wt049",
+      "a": {
+        "code": "KJFK",
+        "name": "New York",
+        "x": 40.63945,
+        "y": -73.77932,
+        "country": "US"
+      },
+      "b": {
+        "code": "CYYR",
+        "name": "Goose Bay",
+        "x": 53.3192,
+        "y": -60.4258,
+        "country": "CA"
+      },
+      "nm": 934,
+      "minutes": 160,
+      "tip": "Bei Tageslicht über die Seen Labradors bis zum langen Hamilton Inlet.",
+      "poi": "Hamilton Inlet",
+      "lat": 54.0,
+      "lon": -58.6,
+      "month": "August",
+      "addon": "World Update XI",
+      "url": "https://www.flightsimulator.com/world-update-xi-canada-now-available/"
+    },
+    {
+      "id": "wt050",
+      "a": {
+        "code": "CYYR",
+        "name": "Goose Bay",
+        "x": 53.3192,
+        "y": -60.4258,
+        "country": "CA"
+      },
+      "b": {
+        "code": "BGSF",
+        "name": "Kangerlussuaq",
+        "x": 67.01045,
+        "y": -50.71529,
+        "country": "GL"
+      },
+      "nm": 869,
+      "minutes": 150,
+      "tip": "Im Juni bei tief stehender Sonne durch die Fjordlandschaft zum Rand des Inlandeises.",
+      "poi": "Russell-Gletscher",
+      "lat": 67.1,
+      "lon": -50.25,
+      "month": "Juni",
+      "addon": "World Update XV",
+      "url": "https://www.flightsimulator.com/microsoft-flight-simulator-releases-world-update-xv-nordics-greenland/"
+    },
+    {
+      "id": "wt051",
+      "a": {
+        "code": "BGSF",
+        "name": "Kangerlussuaq",
+        "x": 67.01045,
+        "y": -50.71529,
+        "country": "GL"
+      },
+      "b": {
+        "code": "BIKF",
+        "name": "Keflavík",
+        "x": 63.985,
+        "y": -22.6056,
+        "country": "IS"
+      },
+      "nm": 716,
+      "minutes": 130,
+      "tip": "Bei Tageslicht erst über das grönländische Eis, dann zu den Lavafeldern von Reykjanes.",
+      "poi": "Blaue Lagune",
+      "lat": 63.88,
+      "lon": -22.45,
+      "month": "Juni",
+      "addon": "World Update XV",
+      "url": "https://www.flightsimulator.com/microsoft-flight-simulator-releases-world-update-xv-nordics-greenland/"
+    },
+    {
+      "id": "wt052",
+      "a": {
+        "code": "BIKF",
+        "name": "Keflavík",
+        "x": 63.985,
+        "y": -22.6056,
+        "country": "IS"
+      },
+      "b": {
+        "code": "ENTC",
+        "name": "Tromsø",
+        "x": 69.6833,
+        "y": 18.9189,
+        "country": "NO"
+      },
+      "nm": 1015,
+      "minutes": 170,
+      "tip": "Im Juni gegen Mitternacht zwischen Fjorden und Bergen auf der Insel Tromsøya landen.",
+      "poi": "Tromsøbrua",
+      "lat": 69.65,
+      "lon": 18.97,
+      "month": "Juni",
+      "addon": "World Update XV",
+      "url": "https://www.flightsimulator.com/microsoft-flight-simulator-releases-world-update-xv-nordics-greenland/"
+    },
+    {
+      "id": "wt053",
+      "a": {
+        "code": "ENTC",
+        "name": "Tromsø",
+        "x": 69.6833,
+        "y": 18.9189,
+        "country": "NO"
+      },
+      "b": {
+        "code": "ENSB",
+        "name": "Longyearbyen",
+        "x": 78.2461,
+        "y": 15.4656,
+        "country": "NO"
+      },
+      "nm": 517,
+      "minutes": 100,
+      "tip": "Im Juni bei Mitternachtssonne die Gletscher und das breite Isfjord-System entdecken.",
+      "poi": "Adventfjord",
+      "lat": 78.25,
+      "lon": 15.55,
+      "month": "Juni",
+      "addon": "World Update XV",
+      "url": "https://www.flightsimulator.com/microsoft-flight-simulator-releases-world-update-xv-nordics-greenland/"
+    },
+    {
+      "id": "wt054",
+      "a": {
+        "code": "ENSB",
+        "name": "Longyearbyen",
+        "x": 78.2461,
+        "y": 15.4656,
+        "country": "NO"
+      },
+      "b": {
+        "code": "ENBO",
+        "name": "Bodø",
+        "x": 67.2692,
+        "y": 14.3653,
+        "country": "NO"
+      },
+      "nm": 660,
+      "minutes": 120,
+      "tip": "Bei klarer Sicht nach der gezackten Silhouette der Lofoten westlich der Route schauen.",
+      "poi": "Lofoten bei Reine",
+      "lat": 67.93,
+      "lon": 13.09,
+      "month": "Juni",
+      "addon": "World Update XV",
+      "url": "https://www.flightsimulator.com/microsoft-flight-simulator-releases-world-update-xv-nordics-greenland/"
+    },
+    {
+      "id": "wt055",
+      "a": {
+        "code": "ENBO",
+        "name": "Bodø",
+        "x": 67.2692,
+        "y": 14.3653,
+        "country": "NO"
+      },
+      "b": {
+        "code": "ENBR",
+        "name": "Bergen",
+        "x": 60.2934,
+        "y": 5.21814,
+        "country": "NO"
+      },
+      "nm": 483,
+      "minutes": 100,
+      "tip": "Spätnachmittags die Schären und Fjordmündungen an Norwegens Westküste verfolgen.",
+      "poi": "Bryggen",
+      "lat": 60.398,
+      "lon": 5.324,
+      "month": "Juni",
+      "addon": "World Update XV",
+      "url": "https://www.flightsimulator.com/microsoft-flight-simulator-releases-world-update-xv-nordics-greenland/"
+    },
+    {
+      "id": "wt056",
+      "a": {
+        "code": "ENBR",
+        "name": "Bergen",
+        "x": 60.2934,
+        "y": 5.21814,
+        "country": "NO"
+      },
+      "b": {
+        "code": "LOWI",
+        "name": "Innsbruck",
+        "x": 47.26028,
+        "y": 11.34389,
+        "country": "AT"
+      },
+      "nm": 811,
+      "minutes": 145,
+      "tip": "Bei ruhigem Wetter ins Inntal. Vor dem Sinkflug den gesamten Anflug samt Fehlanflug durchgehen.",
+      "poi": "Bergiselschanze",
+      "lat": 47.25,
+      "lon": 11.4,
+      "month": "September",
+      "addon": "Orbx LOWI · Payware",
+      "url": "https://orbxdirect.com/product/lowi-msfs"
+    },
+    {
+      "id": "wt057",
+      "a": {
+        "code": "LOWI",
+        "name": "Innsbruck",
+        "x": 47.26028,
+        "y": 11.34389,
+        "country": "AT"
+      },
+      "b": {
+        "code": "EDDM",
+        "name": "München",
+        "x": 48.3538,
+        "y": 11.7861,
+        "country": "DE"
+      },
+      "nm": 68,
+      "minutes": 40,
+      "tip": "Zum Sonnenuntergang über den Alpenrand zurück nach Bayern. Für das letzte Foto die Berge hinter dem Heck einfangen.",
+      "poi": "Allianz Arena",
+      "lat": 48.219,
+      "lon": 11.625,
+      "month": "September",
+      "addon": "EDDM · Munich Airport V2 · Payware",
+      "url": "https://orbxdirect.com/product/aerosoft-eddm-msfs"
+    }
+  ]
+}
