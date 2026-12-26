@@ -6,8 +6,8 @@ record Airport(string Code,string Name,double X,double Y,string Country);
 record Leg(string Id,Airport A,Airport B,int Nm=0,int Minutes=0,string Tip="",string Poi="",double Lat=0,double Lon=0,string Month="",string Addon="",string Url="");
 record Tour(string Id,string Name,List<Leg> Legs);
 record Shot(string File,string Reason,DateTime Time,double X,double Y,int Alt,int Camera);
-record Settings(string Pilot="",bool Photos=true,int Port=18766,bool Lan=false,bool Hints=true);
-record Sample(double X,double Y,double Ground,double Speed,double Alt,double Height,double Camera,double Brake,double Rate=1);
+record Settings(string Pilot="",bool Photos=true,int Port=18766,bool Lan=true,bool Hints=true,bool DirectLan=false);
+record Sample(double X,double Y,double Ground,double Speed,double Alt,double Height,double Camera,double Brake,double Rate=1,double Heading=0,double Temp=0,double Utc=0,double Day=1);
 class Flight {
  public string Id {get;set;}=Guid.NewGuid().ToString("N");
  public Airport? A {get;set;}
@@ -17,6 +17,7 @@ class Flight {
  public DateTime? End {get;set;}
  public int Seconds {get;set;}
  public double Nm {get;set;}
+ public bool HasSky {get;set;}
  public int Peak {get;set;}
  public string Note {get;set;}="";
  public string Cover {get;set;}="";
@@ -61,6 +62,9 @@ class Store {
   if(!Tours.Any(t=>t.Id==Active))Active=Tours[0].Id;
   foreach(var t in Tours)Index(t);
   foreach(var f in Flights.Where(f=>f.Status=="Unterwegs")){f.Status="Unterbrochen";Save(f);}
+  if(!Options.DirectLan){
+   Options=Options with{Lan=true,DirectLan=true};Write("settings",Options);
+  }
   Backup();
  }
  public void Log(string msg){try{File.AppendAllText(PathOf("Logs","app.log"),$"{DateTime.Now:s} {msg}\n");}catch(IOException){}}
@@ -80,6 +84,12 @@ class Store {
   using var c=db.CreateCommand();
   c.CommandText="INSERT OR REPLACE INTO items VALUES($k,$v)";
   c.Parameters.AddWithValue("$k",k);c.Parameters.AddWithValue("$v",JsonSerializer.Serialize(v,Json));c.ExecuteNonQuery();
+ }
+ public SkyLog? ReadSky(string id){
+  using var cmd=db.CreateCommand();
+  cmd.CommandText="SELECT v FROM items WHERE k=$id";
+  cmd.Parameters.AddWithValue("$id","sky/"+id);
+  return cmd.ExecuteScalar() is string json?JsonSerializer.Deserialize<SkyLog>(json,Json):null;
  }
  public void Save(Flight f){Write("flight/"+f.Id,f);if(!Flights.Contains(f))Flights.Add(f);}
  public void PutTour(Tour t){

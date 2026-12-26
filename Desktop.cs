@@ -20,7 +20,8 @@ class Desktop : NativeWindow {
  }
  public Desktop(Store s,Recorder r){store=s;rec=r;CreateHandle(new CreateParams());}
  public void Run(string url){
-  using var tray=new NotifyIcon{Icon=SystemIcons.Application,Text="WorldTourPilot",Visible=true};
+  using var icon=new Icon(Path.Combine(AppContext.BaseDirectory,"wwwroot","WorldTourPilot.ico"),SystemInformation.SmallIconSize);
+  using var tray=new NotifyIcon{Icon=icon,Text="WorldTourPilot",Visible=true};
   void Open(string target)=>Process.Start(new ProcessStartInfo(target){UseShellExecute=true});
   var menu=new ContextMenuStrip();
   tray.ContextMenuStrip=menu;
@@ -32,6 +33,8 @@ class Desktop : NativeWindow {
    next.Text=leg==null?"Reise abgeschlossen":$"Nächste Etappe   {leg.A.Code} → {leg.B.Code}";
   }};
   menu.Items.Add("Reisetagebuch",null,(_,_)=>Open(url));
+  menu.Items.Add("SkyView · Passagieransicht",null,(_,_)=>Open(url+"passenger"));
+  menu.Items.Add("Reisefilme",null,(_,_)=>Open(store.PathOf("Exports")));
   menu.Items.Add("Foto aufnehmen",null,(_,_)=>{lock(store)rec.Photo("Favorit");});
   menu.Items.Add("Datenordner",null,(_,_)=>Open(store.Root));
   menu.Items.Add("Einstellungen",null,(_,_)=>Open(url+"#settings"));

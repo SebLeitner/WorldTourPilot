@@ -4,7 +4,7 @@ static class Replay {
   Console.WriteLine("OK "+label);
  }
  static void Fly(Recorder r,Leg l,bool jump=false){
-  Sample At(double t,bool ground)=>new(l.A.X+(l.B.X-l.A.X)*t,l.A.Y+(l.B.Y-l.A.Y)*t,ground?1:0,ground?15:400,ground?100:23000,ground?1:22000,2,0);
+  Sample At(double t,bool ground)=>new(l.A.X+(l.B.X-l.A.X)*t,l.A.Y+(l.B.Y-l.A.Y)*t,ground?1:0,ground?15:400,ground?100:23000,ground?1:22000,2,0,1,160,-33,36000+t*1800,145);
   r.Tick(At(0,true));
   for(int i=0;i<1800;i++)r.Tick(At(jump&&i==200?.8:i/1800d,false));
   for(int i=0;i<10;i++)r.Tick(At(1,true));
@@ -13,6 +13,7 @@ static class Replay {
   var path=Path.Combine(Path.GetTempPath(),Guid.NewGuid().ToString("N"));
   var s=new Store(path);var r=new Recorder(s);var t=s.Tours.Single();
   Check(t.Legs.Count==57&&t.Legs.Sum(x=>x.Nm)==43872&&t.Legs.Zip(t.Legs.Skip(1)).All(p=>p.First.B.Code==p.Second.A.Code),"57 zusammenhängende Etappen");
+  Check(Program.NetworkAllowed(System.Net.IPAddress.Parse("192.168.1.40"),true)&&!Program.NetworkAllowed(System.Net.IPAddress.Parse("192.168.1.40"),false)&&!Program.NetworkAllowed(System.Net.IPAddress.Parse("1.1.1.1"),true),"Privates LAN");
   Check(Geo.Nm(0,179,0,-179) is >119 and <121,"Datumsgrenze");
   var a=t.Legs[0];var b=t.Legs[1];
   r.Tick(new(a.A.X,a.A.Y,1,1,0,0,2,1));r.Reset();
@@ -33,6 +34,7 @@ static class Replay {
   for(int n=0;n<20;n++)trial.Tick(new(leg.A.X,leg.A.Y,0,200,300,300,2,0));
   Check(second.Flights.Single().Seconds==60,"Pause ohne zusätzliche Zeit");
   var reload=new Store(path);Check(reload.Match(reload.Tours.First()).Count==2,"Neustart");
+  var points=reload.ReadSky(s.Flights[0].Id)!.Points;Check(points.Count>350&&points.Last().View=="Ankunft"&&points[5].Temp==-33,"SkyView dauerhaft gespeichert");
  }
  public static void Demo(Store s){
   lock(s){

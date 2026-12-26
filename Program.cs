@@ -4,6 +4,14 @@ using System.Text.Json;
 using System.Text.RegularExpressions;
 
 class Program {
+ internal static bool NetworkAllowed(IPAddress? addr,bool lan){
+  if(addr==null)return false;
+  if(addr.IsIPv4MappedToIPv6)addr=addr.MapToIPv4();
+  if(IPAddress.IsLoopback(addr))return true;
+  if(!lan)return false;
+  var b=addr.GetAddressBytes();
+  return b.Length==4&&(b[0]==10||b[0]==192&&b[1]==168||b[0]==172&&b[1]>=16&&b[1]<=31||b[0]==169&&b[1]==254);
+ }
  [STAThread]
  static void Main(string[] args){
   if(args.Contains("--test")){Replay.Test();return;}
@@ -25,24 +33,33 @@ class Program {
   var url=$"http://127.0.0.1:{port}/";
   builder.WebHost.UseUrls($"http://{ip}:{port}");
   var app=builder.Build();
-  var token=Convert.ToHexString(System.Security.Cryptography.RandomNumberGenerator.GetBytes(12));
+  var movies=new Movies(store,url);
+  string[] lanUrls=[];
+  try{lanUrls=System.Net.NetworkInformation.NetworkInterface.GetAllNetworkInterfaces()
+   .Where(n=>n.OperationalStatus==System.Net.NetworkInformation.OperationalStatus.Up)
+   .SelectMany(n=>n.GetIPProperties().UnicastAddresses).Select(u=>u.Address)
+   .Where(a=>!IPAddress.IsLoopback(a)&&NetworkAllowed(a,store.Options.Lan))
+   .Select(a=>$"http://{a}:{port}/passenger").Distinct().ToArray();}
+  catch(System.Net.NetworkInformation.NetworkInformationException e){store.Log("LAN-Adressliste: "+e.Message);}
   bool Local(HttpContext c)=>IPAddress.IsLoopback(c.Connection.RemoteIpAddress!);
   app.Use(async(c,next)=>{
    var host=c.Request.Host.Host;
    if(host!="localhost"&&!IPAddress.TryParse(host,out _)){c.Response.StatusCode=403;return;}
    if(c.Request.Method=="POST"&&c.Request.Headers["X-WTP"]!="1"){c.Response.StatusCode=403;return;}
-   if(!Local(c)&&c.Request.Path.StartsWithSegments("/api")&&c.Request.Headers["X-Key"]!=token&&c.Request.Cookies["wtp"]!=token){c.Response.StatusCode=401;return;}
-   if(!Local(c)&&c.Request.Headers["X-Key"]==token)c.Response.Cookies.Append("wtp",token,new(){HttpOnly=true,SameSite=SameSiteMode.Strict});
+   if(!NetworkAllowed(c.Connection.RemoteIpAddress,store.Options.Lan)){c.Response.StatusCode=403;return;}
+   if(c.Request.Path=="/passenger")c.Request.Path="/sky.html";
+   if(c.Request.Path.StartsWithSegments("/api"))c.Response.Headers.CacheControl="no-store";
    await next();
   });
   app.UseDefaultFiles();app.UseStaticFiles();
+  movies.Map(app,rec);
   app.MapGet("/api/state",(HttpContext c)=>{
    lock(store){
     var t=store.Tours.First(x=>x.Id==store.Active);
     var matches=store.Match(t);
     return Results.Text(JsonSerializer.Serialize(new{store.Tours,store.Active,store.Flights,matches,
      live=rec.Current,rec.Position,rec.Status,rec.Hint,rec.PhotoStatus,rec.PlanStatus,port,
-     root=Local(c)?root:"",key=Local(c)&&store.Options.Lan?token:"",settings=Local(c)?store.Options:null,
+     root=Local(c)?root:"",lanUrls=Local(c)?lanUrls:[],settings=Local(c)?store.Options:null,
      airports=store.Airports.Count},Store.Json),"application/json");
    }
   });
@@ -54,7 +71,7 @@ class Program {
   app.MapGet("/api/airport/{code}",(string code)=>{lock(store)return Results.Json(store.Airports.GetValueOrDefault(code));});
   app.MapPost("/api/settings",(Settings s,HttpContext c)=>{
    if(!Local(c)||s.Port is <1024 or >65535||!Regex.IsMatch(s.Pilot??"x","^[0-9]{0,15}$"))return Results.BadRequest();
-   lock(store){store.Write("settings",s);store.Options=s;}return Results.Ok();
+   lock(store){s=s with{DirectLan=true};store.Write("settings",s);store.Options=s;}return Results.Ok();
   });
   app.MapPost("/api/active/{id}",(string id)=>{
    lock(store){
@@ -101,6 +118,9 @@ class Program {
   });
   app.MapPost("/api/photo",()=>{lock(store)rec.Photo("Favorit");return Results.Ok();});
   app.Start();
+  rec.Finished=movies.Enqueue;
+  using var stop=new CancellationTokenSource();
+  _=Task.Run(()=>movies.Work(stop.Token));
   store.Log(url);
   _=Task.Run(async()=>{
    try{await store.LoadAirports();}catch(Exception ex){store.Log(ex.Message);}
@@ -111,9 +131,11 @@ class Program {
   var desktop=new Desktop(store,rec);
   _=Task.Run(()=>Sim.Run(store,rec));
   desktop.Run(url);
+  stop.Cancel();
   app.StopAsync().GetAwaiter().GetResult();
 #else
   if(args.Contains("--demo"))Replay.Demo(store);
+  foreach(var f in store.Flights)movies.Enqueue(f);
   app.WaitForShutdown();
 #endif
  }

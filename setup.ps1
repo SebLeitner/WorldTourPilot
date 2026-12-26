@@ -27,6 +27,7 @@ $shell=New-Object -ComObject WScript.Shell
 function New-WorldTourLink([string]$folder){
  $link=$shell.CreateShortcut((Join-Path $folder 'WorldTourPilot.lnk'))
  $link.TargetPath="$target\WorldTourPilot.exe"
+ $link.IconLocation="$target\wwwroot\WorldTourPilot.ico,0"
  $link.WorkingDirectory=$target
  $link.Save()
 }

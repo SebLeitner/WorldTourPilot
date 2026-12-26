@@ -2,6 +2,15 @@ using System.Text.Json;
 
 class Recorder(Store store) {
  public Flight? Current;
+ public Flight? Recent;
+ public SkyLog Sky=new();
+ public DateTime RecentAt;
+ public Action<Flight>? Finished=null;
+ void Save(Flight f){
+  f.HasSky=Sky.Points.Count>0;
+  if(f.HasSky)store.Write("sky/"+f.Id,Sky);
+  store.Save(f);
+ }
  public Sample? Position;
  public string Status="Warte auf MSFS",Hint="",PhotoStatus="",PlanStatus="";
  public Action<Flight,Sample,string>? Capture=null;
@@ -19,8 +28,8 @@ class Recorder(Store store) {
   if(Current!=null&&Position!=null&&store.Options.Photos)Capture?.Invoke(Current,Position,label);
  }
  public void Reset(){
-  if(Current is {Status:"Unterwegs"} f){f.Status="Unterbrochen";store.Save(f);}
-  Current=null;Position=last=null;Hint="";plan=null;dest="";PlanStatus="";
+  if(Current is {Status:"Unterwegs"} f){f.Status="Unterbrochen";Save(f);}
+  Current=null;Sky=new();Position=last=null;Hint="";plan=null;dest="";PlanStatus="";
   air=ground=frames=cameraDelay=still=level=0;approach=arrived=cruise=false;hints.Clear();nextFetch=default;
  }
  async Task Fetch(Flight f,string pilot){
@@ -34,7 +43,8 @@ class Recorder(Store store) {
     if(f!=Current||arrived)return;
     if(root.TryGetProperty("params",out var meta)&&meta.TryGetProperty("time_generated",out var utc)&&long.TryParse(utc.ToString(),out var stamp)&&DateTimeOffset.UtcNow.ToUnixTimeSeconds()-stamp>86400){PlanStatus="SimBrief · älter als 24 Stunden";return;}
     if(Icao("origin")!=f.A?.Code){PlanStatus="SimBrief · anderer Start";return;}
-    dest=Icao("destination");plan=data;PlanStatus="SimBrief → "+dest;
+    dest=Icao("destination");plan=data;
+    Sky.SetPlan(root,store.Airports.GetValueOrDefault(dest));PlanStatus="SimBrief → "+dest;
    }
   }catch(Exception ex){lock(store)if(Current==f)PlanStatus="Kein passender Flugplan";store.Log("SimBrief "+ex.GetType().Name);}
  }
@@ -85,11 +95,11 @@ class Recorder(Store store) {
   if(Math.Abs(p.Alt-previousAltitude)<4&&p.Height>5000)level++;else level=0;
   previousAltitude=p.Alt;
   if(!cruise&&level>=60){cruise=true;Photo("Reiseflug");}
+  else if(!on&&air>0&&air%600==0)Photo("Strecke");
   if(p.Height>3000)approach=true;
   if(approach&&p.Height<1200){approach=false;Photo("Anflug");}
   if(ground==1)Photo("Landung");
   if(frames%5==0){
-   store.Save(f);
    if(store.Options.Hints&&!on){
     var tour=store.Tours.First(t=>t.Id==store.Active);
     var near=tour.Legs.Where(l=>!string.IsNullOrEmpty(l.Poi))
@@ -98,6 +108,10 @@ class Recorder(Store store) {
     if(Hint!=""&&hints.Add(near.l!.Id)){Notify?.Invoke(Hint);Photo("Panorama");}
    }
   }
+  if(Sky.Points.Count==0||frames%5==0||ground==1){
+   Sky.Add(f,p,Hint);
+   Save(f);
+  }
   if(ground<8||p.Speed>=30)return;
   f.B=store.Near(p);f.End=DateTime.UtcNow;
   f.Status=f.Gap||f.A==null||f.B==null||f.Seconds<15?"Prüfen":"Gelandet";
@@ -105,6 +119,6 @@ class Recorder(Store store) {
    File.WriteAllText(store.PathOf("FlightPlans",f.Id+".json"),plan);f.Plan=true;
   }
   arrived=true;Status=f.Status;Hint="";
-  store.Save(f);Notify?.Invoke($"{f.A?.Code} → {f.B?.Code} · {f.Status}");
+  Sky.Add(f,p,Hint);Save(f);Recent=f;RecentAt=DateTime.UtcNow;Finished?.Invoke(f);Notify?.Invoke($"{f.A?.Code} → {f.B?.Code} · {f.Status}");
  }
 }

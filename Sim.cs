@@ -11,13 +11,23 @@ static class Sim {
  [DllImport(Dll)] static extern int SimConnect_GetNextDispatch(IntPtr h,out IntPtr data,out uint len);
  static void Check(int hr){if(hr<0)Marshal.ThrowExceptionForHR(hr);}
  public static void Run(Store s,Recorder r){
+  if(!File.Exists(Path.Combine(AppContext.BaseDirectory,Dll))){
+   // Reuse an existing installation when running a freshly extracted portable package.
+   string[] candidates=[
+    Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"WorldTourPilot",Dll),
+    Path.Combine(Environment.GetEnvironmentVariable("MSFS_SDK")??@"C:\MSFS SDK","SimConnect SDK","lib",Dll)
+   ];
+   var lib=candidates.FirstOrDefault(x=>Path.IsPathFullyQualified(x)&&File.Exists(x));
+   if(lib!=null)NativeLibrary.SetDllImportResolver(typeof(Sim).Assembly,(name,asm,flags)=>
+    name==Dll&&NativeLibrary.TryLoad(lib,out var handle)?handle:0);
+  }
   while(true){
    IntPtr h=IntPtr.Zero;
    try{
     Check(SimConnect_Open(out h,"WorldTourPilot",0,0,0,0));
     string[] events=["SimStart","SimStop","Pause_EX1","FlightLoaded","Crashed","CrashReset"];
     for(int i=0;i<events.Length;i++)Check(SimConnect_SubscribeToSystemEvent(h,(uint)(10+i),events[i]));
-    foreach(var item in new[]{"PLANE LATITUDE:degrees","PLANE LONGITUDE:degrees","SIM ON GROUND:Bool","GROUND VELOCITY:knots","PLANE ALTITUDE:feet","PLANE ALT ABOVE GROUND:feet","CAMERA STATE:Enum","BRAKE PARKING POSITION:Bool","SIMULATION RATE:number"}){
+    foreach(var item in new[]{"PLANE LATITUDE:degrees","PLANE LONGITUDE:degrees","SIM ON GROUND:Bool","GROUND VELOCITY:knots","PLANE ALTITUDE:feet","PLANE ALT ABOVE GROUND:feet","CAMERA STATE:Enum","BRAKE PARKING POSITION:Bool","SIMULATION RATE:number","PLANE HEADING DEGREES TRUE:degrees","AMBIENT TEMPERATURE:celsius","ZULU TIME:seconds","ZULU DAY OF YEAR:number"}){
      var v=item.Split(':');Check(SimConnect_AddToDataDefinition(h,1,v[0],v[1],4,0,uint.MaxValue));
     }
     Check(SimConnect_RequestDataOnSimObject(h,1,1,0,4,0,0,0,0));
@@ -39,11 +49,11 @@ static class Sim {
        if(ev is 13 or 14 or 15)r.Reset();
        time=0;
       }
-      if(type==8&&size>=112&&Read(12)==1&&running&&!paused){
-       double[] v=new double[9];Marshal.Copy(ptr+40,v,0,v.Length);
+      if(type==8&&size>=144&&Read(12)==1&&running&&!paused){
+       double[] v=new double[13];Marshal.Copy(ptr+40,v,0,v.Length);
        if(v[6]<2||v[6]>19)continue;
        long now=Environment.TickCount64;
-       r.Tick(new(v[0],v[1],v[2],v[3],v[4],v[5],v[6],v[7],v[8]),time==0?1:(now-time)/1000d);
+       r.Tick(new(v[0],v[1],v[2],v[3],v[4],v[5],v[6],v[7],v[8],v[9],v[10],v[11],v[12]),time==0?1:(now-time)/1000d);
        time=now;
       }
      }

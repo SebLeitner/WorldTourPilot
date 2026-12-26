@@ -1,4 +1,4 @@
-# WorldTourPilot 0.5.0
+# WorldTourPilot 0.6.0
 
 Dein lokales Reisejournal für den Microsoft Flight Simulator 2020 unter Windows x64. Behalte alle Flüge, blättere durch Fotos und entdecke die nächste offene Etappe. Die Vorlage führt in 57 Flügen von München einmal um die Welt.
 
@@ -39,7 +39,17 @@ Die Flughafenkennung ist eine Schätzung über den nächsten Platz innerhalb von
 - **Reiseführer** enthält ein Fotomotiv pro Vorlagenetappe. Monate und Blickrichtungen sind Anregungen. Die Seite wird aus der direkten Verbindung grob geschätzt. Hinweise erscheinen innerhalb von 35 NM. Für freie Touren lassen sich POIs über die JSON-Vorlage eintragen. Standorte sind Näherungen. Szenerie- und Suchlinks sind optional. Version, Preis und Kompatibilität beim Anbieter prüfen. Vor Gebirgsflügen insbesondere Paro und Queenstown im Simulator passende Verfahren vorab prüfen. Keine Navigationsunterlage.
 - **Karte** zeigt die Übersicht lokal. Erst auf Anforderung lädt Leaflet Online-Kartenkacheln von OpenStreetMap. Deren Betreiber erhält dabei Verbindungsdaten und den Kartenausschnitt. Der Flughafenindex basiert auf OurAirports und wird bei fehlender Datei einmal heruntergeladen. Ohne Index stehen die mitgelieferten Flughäfen zur Verfügung.
 - **Fotobuch** zeigt die aktive Reise mit bis zu vier Aufnahmen pro Flug. Titelbild, Favoriten und Außenansichten haben Vorrang. Der Druckdialog bietet unter Windows „Als PDF speichern“. Für farbige Karten den Hintergrunddruck aktivieren. Offline-HTML enthält die ausgewählten Bilder und Karten direkt. Große Bücher brauchen entsprechend Browser-RAM. Das Archiv ist ein Lesebuch. Alle Originale bleiben im Datenordner.
-- **Netzwerk** ist anfangs ausgeschaltet. Für iPad oder PanelPilot im vertrauenswürdigen Heimnetz aktivieren und neu starten. Den angezeigten Zugangscode am zweiten Gerät eingeben. Der Code wechselt bei jedem Programmstart. HTTP ist unverschlüsselt, kein Portforwarding einrichten. Zugriff ermöglicht auch Bearbeiten. Firewall bei Bedarf nur im privaten Netz freigeben.
+- **LAN ist direkt aktiv**, auch beim ersten Start nach dem Update von 0.5. Geräte im privaten IPv4-Netz können das Journal samt Fotos und Filmen ohne Passwort sehen und bearbeiten. Kein Portforwarding einrichten. HTTP ist unverschlüsselt. Einstellungen bleiben über die Loopback-Adresse am PC erreichbar. Dort lässt sich das LAN wieder abschalten. Die Windows-Firewall nur im privaten Netz freigeben. Die SkyView-Adressen für weitere Bildschirme werden unter Einstellungen angezeigt.
+
+## SkyView und automatische Filme
+
+Starte WorldTourPilot vor dem Flug und lass es im Tray laufen. Für Flugdaten und Aufnahmen muss kein Browser geöffnet sein. Die App sucht die native DLL zunächst im Programmverzeichnis, bei der lokalen Installation und im SDK. Im Tray öffnet **SkyView** die [Passagieranzeige](http://127.0.0.1:18766/passenger). In PanelPilot dieselbe URL eintragen, auf dem iPad statt 127.0.0.1 die LAN-Adresse des Rechners verwenden.
+
+- Die App protokolliert etwa alle fünf Sekunden Position, Höhe, Kurs, Geschwindigkeit über Grund, Außentemperatur, Simulator-UTC und Kalendertag, Ansichtsphase und Ortsmeldungen. Der Sonnenstand wird daraus näherungsweise berechnet. Die SkyView-Karte nutzt lokal eingebettete Natural-Earth-Daten. Route und Ziel kommen vor der Landung aus dem passenden SimBrief-Plan, sofern verfügbar. Die Restzeit ist eine grobe Schätzung mit direkter Distanz und aktueller Geschwindigkeit.
+- Unter Flugbuch den Flug öffnen und **SkyView · Wiedergabe** wählen. Zeitregler, Pause, Geschwindigkeit von 1× bis 120× und Vollbild funktionieren auch für freie Flüge. Bei Flügen aus 0.5 steht nur die gespeicherte Spur zur Verfügung.
+- Nach einer erkannten Ankunft wartet die App auf das Ankunftsfoto oder maximal 90 Sekunden. Sie startet Edge oder Chrome unsichtbar mit einem temporären Profil. Das Flugbuch bleibt unabhängig vom Video verfügbar. Der Export erfordert einen aktuellen Browser mit H.264-WebCodecs. Fehlende Filme werden beim nächsten Start erneut versucht. Keine Browser-Anmeldung oder zusätzliche Videosoftware nötig.
+- Unter Exports entsteht automatisch ein stummer H.264-Zeitraffer in 1920 × 1080 mit 24 Bildern pro Sekunde und 30 oder 48 Sekunden Dauer. Der Film enthält bis zu sechs automatisch ausgewählte Einzelbilder aus dem MSFS-Hauptfenster. Ohne Fotos bleibt die animierte Karte. Das ist keine fortlaufende Aufnahme der Simulatoransicht. Eine manuelle Ausgabe in 4K ist bei passendem Browser und Encoder über localhost möglich. Der Videolink in SkyView unterstützt die Wiedergabe auch im Netzwerk.
+- SimBrief-Links übergeben das öffentliche FBW-A32NX-Profil, D-ASTI und 2 t Extra Fuel. „Freier Flug“ lässt beide Flughäfen offen.
 
 ## Datensicherung
 

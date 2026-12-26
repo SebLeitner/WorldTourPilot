@@ -4,7 +4,8 @@
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
     <UseWindowsForms>true</UseWindowsForms>
     <OutputType>WinExe</OutputType>
-    <Version>0.5.0</Version>
+    <ApplicationIcon>wwwroot/WorldTourPilot.ico</ApplicationIcon>
+    <Version>0.6.0</Version>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>

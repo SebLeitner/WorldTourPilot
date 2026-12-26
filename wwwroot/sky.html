@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkyView · WorldTourPilot</title>
+<link rel="icon" href="/WorldTourPilot.ico">
+<style>
+*{box-sizing:border-box}body{background:#041524;margin:0;color:white;font:15px system-ui;display:flex;flex-direction:column;min-height:100dvh;justify-content:center}
+canvas{display:block;width:100%;margin:auto;max-height:calc(100dvh - 60px);object-fit:contain}
+footer{padding:9px 2vw;display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#082234}
+a,button,select{font:inherit;background:#15394a;border:0;border-radius:8px;color:#8ef6e6;text-decoration:none;padding:9px 13px;cursor:pointer}
+input{flex:1;accent-color:#5ce6cc;min-width:100px}
+main{display:flex;align-items:center;gap:10px;flex:1}
+small{color:#bed3db}body.hide footer,[hidden]{display:none}body.hide canvas{max-height:100dvh}
+#msg{position:absolute;top:10%;left:10%;background:#102c40;padding:15px}
+@media(max-width:720px){body{min-height:90dvh}footer{font-size:12px;gap:5px}main{min-width:90%}}
+</style>
+<canvas width="1920" height="1080" id="screen"></canvas>
+<div id="msg">SkyView wird geladen …</div>
+<footer><a href="/">Journal</a><main hidden><button id="play">Pause</button><input id="seek" type="range" min="0" value="0" step="0.1"><small id="clock"></small><select id="speed"><option>1</option><option>5</option><option>10</option><option selected>30</option><option>60</option><option>120</option></select>×</main><small id="state"></small><a id="download" hidden>MP4 öffnen</a><button id="manual" hidden>Film speichern</button><button id="fs">Vollbild</button></footer>
+<script src="/mp4-muxer.js"></script><script src="/sky.js"></script>
+</html>

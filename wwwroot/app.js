@@ -8,8 +8,7 @@ const pages={home:'Übersicht',tour:'Reisen',map:'Weltkarte',log:'Flugbuch',phot
 function toast(msg){$('#toast').textContent=msg;$('#toast').hidden=false;clearTimeout(notice);notice=setTimeout(()=>$('#toast').hidden=true,4500)}
 async function api(path,body){
  const send=body!==undefined
- const res=await fetch('/api/'+path,{method:send?'POST':'GET',headers:{'X-WTP':'1','X-Key':sessionStorage.keyWtp||'','Content-Type':'application/json'},body:send?JSON.stringify(body):undefined})
- if(res.status===401){let k=prompt('Zugangscode aus den Einstellungen am PC');if(k){sessionStorage.keyWtp=k;return api(path,body)}}
+ const res=await fetch('/api/'+path,{method:send?'POST':'GET',headers:{'X-WTP':'1','Content-Type':'application/json'},body:send?JSON.stringify(body):undefined})
  if(!res.ok)throw Error('Anfrage fehlgeschlagen · '+res.status)
  return send?true:res.json()
 }
@@ -146,6 +145,7 @@ function flight(f){
  return `<a href="#log">← Flugbuch</a><div class="pair"><div class="card">${report(f)}
  <div class="buttons"><button onclick="edit('${f.id}',{star:${!f.star}})">${f.star?'♥ Lieblingsflug':'♡ Merken'}</button>
  <button onclick="edit('${f.id}',{link:''})">Von dieser Reise lösen</button></div>
+ <div class="buttons"><a class="btn primary" href="/passenger?id=${f.id}">SkyView · Wiedergabe</a></div>
  <label>Eigene Erinnerungen<textarea rows="3" id="note">${esc(f.note)}</textarea></label><button onclick="edit('${f.id}',{note:$('#note').value}).then(()=>toast('Notiz gespeichert'))">Speichern</button>
  ${f.plan?'<p>SimBrief-Flugplan lokal archiviert</p>':''}</div>${world(f)}</div>${gallery([f])}`
 }
@@ -191,10 +191,10 @@ function settings(){
  <label><input id="hints" type="checkbox" ${s.hints?'checked':''}> Ortsmeldungen während des Flugs</label>
  <label>Port · nach Neustart<input type="number" id="port" value="${s.port}"></label>
  <label><input type="checkbox" id="lan" ${s.lan?'checked':''}> Lokales Netzwerk nach Neustart freigeben</label>
- <p>Nur für vertraute Netze. HTTP ohne Verschlüsselung. Freigabe erlaubt auch Änderungen am Journal.</p>
+ <p>Direkter Zugriff im privaten IPv4-Netz ohne Passwort. Geräte im LAN können das Journal lesen und ändern. HTTP ist unverschlüsselt.</p>
  <button class="primary" onclick="saveSettings()">Übernehmen</button></div>
  <div class="card"><h3>Verbindung</h3><p>${esc(D.status)} · Port ${D.port}<br>${D.airports} Flughäfen · ${esc(D.photoStatus)}</p>
- ${D.key?'<p>iPad: http://&lt;PC-IP&gt;:'+D.port+'<br>Zugangscode bis zum Neustart<br><b>'+esc(D.key)+'</b></p>':''}
+ ${(D.lanUrls||[]).map(u=>`<p><a href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a></p>`).join('')}
  <h3>Meine Daten</h3><p>${esc(D.root)}</p><p>Die letzten 30 täglichen Datenbankstände bleiben lokal erhalten. Für Fotos und Pläne den kompletten Datenordner sichern.</p>
  <button onclick="download('Flugbuch.json',JSON.stringify({flights:F,tours:D.tours},null,2))">Daten als JSON</button></div></div>`
 }
@@ -229,7 +229,7 @@ async function detail(){
  }
 }
 function render(){
- $('#nav').innerHTML=Object.entries(pages).map(([k,v])=>`<a class="${mode==k?'active':''}" href="#${k}">${v}</a>`).join('')
+ $('#nav').innerHTML='<a href="/passenger" target="_blank" rel="noopener">✈ SkyView</a>'+Object.entries(pages).map(([k,v])=>`<a class="${mode==k?'active':''}" href="#${k}">${v}</a>`).join('')
  $('#status').textContent=D.status;$('#status').className=D.position?'live':''
  const content=({home,tour,map:mapPage,pass,book,settings,log:()=>'<h1>Flugbuch</h1><div class="card">'+(F.map(line).join('')||empty)+'</div>',photos:()=>'<h1>Erinnerungen</h1>'+gallery(F),leg:()=>leg(legId(id)),flight:()=>flight(byId(id))}[mode]||home)()
  $('#main').innerHTML=(mode==='home'?freeFlight():'')+(mode==='home'&&D.live?`<div class="card row spread"><b>${esc(D.status)}</b>${esc(D.planStatus)} ${esc(D.hint)}<button onclick="api('photo',{})">Foto aufnehmen</button></div><br>`:'')+content
