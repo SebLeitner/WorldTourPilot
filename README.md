@@ -1,4 +1,4 @@
-# WorldTourPilot 0.6.1
+# WorldTourPilot 0.6.2
 
 Dein lokales Reisejournal für den Microsoft Flight Simulator 2020 unter Windows x64. Behalte alle Flüge, blättere durch Fotos und entdecke die nächste offene Etappe. Die Vorlage führt in 57 Flügen von München einmal um die Welt.
 
@@ -25,7 +25,7 @@ Ohne Autostart den Schalter weglassen. Zum Entfernen der Autostart-Verknüpfung 
 
 ## SimBrief sofort aktualisieren
 
-Unter „Freier Flug“ auf **SimBrief → Jetzt aktualisieren** klicken. Ohne laufenden Flug erscheint eine Vorschau. Am Boden und unterwegs übernimmt WorldTourPilot einen neuen passenden Plan sofort. Der Startflughafen muss übereinstimmen. Bei einem Fehler bleibt der zuletzt übernommene Plan erhalten. Die automatische Abfrage am Boden bleibt aktiv. Die Übernahme aktualisiert das Journal und SkyView. Flugsimulator, MCDU und Tankinhalt bleiben unverändert.
+Unter „Freier Flug“ auf **SimBrief → Jetzt aktualisieren** klicken. Ohne laufenden Flug erscheint eine Vorschau. Am Boden und unterwegs übernimmt WorldTourPilot einen neuen passenden Plan sofort. Solange der Startplatz unbekannt ist, erscheint der Plan als Vorschau. Die erste Bodenposition vor dem Abheben und ein nachträglich geladener Flughafenindex lösen den Abgleich erneut aus. Fehlt der Platz im Index, können SimBrief-Koordinaten innerhalb von sechs Seemeilen die Bodenposition bestätigen. Beim Start des Programms mitten im Flug wird die Vorschau nicht als bestätigter Abflug gewertet. Bei einem Fehler bleibt der zuletzt übernommene Plan erhalten. Die automatische Abfrage am Boden bleibt aktiv. Die Übernahme aktualisiert das Journal und SkyView. Flugsimulator, MCDU und Tankinhalt bleiben unverändert.
 
 ## Unterwegs
 

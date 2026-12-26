@@ -22,6 +22,39 @@ class Recorder(Store store) {
  Sample? last;
  string? plan;
  string dest="";
+ Sample? departure;
+ string expected="";
+ Airport? plannedOrigin;
+ int lastAirportCount;
+ static Airport? PlanAirport(JsonElement section,string code){
+  bool Get(string key,out double n){
+   n=0;return section.TryGetProperty(key,out var v)&&double.TryParse(v.ToString(),System.Globalization.NumberStyles.Float,System.Globalization.CultureInfo.InvariantCulture,out n);
+  }
+  if(!Get("pos_lat",out var x)||!Get("pos_long",out var y)||!(Math.Abs(x)<=90&&Math.Abs(y)<=180)||x==0&&y==0)return null;
+  string Field(string k)=>section.TryGetProperty(k,out var v)?v.ToString():"";
+  var name=Field("name");
+  return new(code,name.Length==0?code:name,x,y,Field("country_code"));
+ }
+ void ClearPlan(){
+  plan=null;expected=dest="";plannedOrigin=null;Sky.Destination=null;Sky.Path.Clear();
+ }
+ void MatchDeparture(Flight f){
+  if(departure==null)return;
+  lastAirportCount=store.Airports.Count;
+  var found=store.Near(departure);
+  if(found==null&&plannedOrigin!=null&&Geo.Nm(plannedOrigin.X,plannedOrigin.Y,departure.X,departure.Y)<6)
+   found=plannedOrigin;
+  if(f.A?.Code==found?.Code)return;
+  f.A=found;
+  if(plan!=null&&found!=null){
+   if(expected==found.Code)PlanStatus=$"{expected} → {dest} · Start bestätigt";
+   else{
+    PlanStatus=$"Anderer Start · {expected} statt {found.Code}";
+    ClearPlan();nextFetch=default;
+   }
+  }
+  if(f.HasSky)Save(f);
+ }
  DateTime nextFetch;
  readonly HashSet<string> hints=[];
  public void Photo(string label){
@@ -29,7 +62,7 @@ class Recorder(Store store) {
  }
  public void Reset(){
   if(Current is {Status:"Unterwegs"} f){f.Status="Unterbrochen";Save(f);}
-  pending=null;Current=null;Sky=new();Position=last=null;Hint="";plan=null;dest="";PlanStatus="";
+  pending=null;Current=null;Sky=new();Position=last=null;Hint="";ClearPlan();departure=null;PlanStatus="";
   air=ground=frames=cameraDelay=still=level=0;approach=arrived=cruise=false;hints.Clear();nextFetch=default;
  }
  Task? pending;
@@ -65,12 +98,17 @@ class Recorder(Store store) {
     var origin=Icao("origin");var target=Icao("destination");
     if(origin.Length==0||target.Length==0)throw new JsonException();
     if(f==null||arrived){PlanStatus=$"Vorschau · {origin} → {target}";return;}
-    if(f.A==null){PlanStatus=Keep("Startflughafen noch unbekannt");return;}
-    if(origin!=f.A.Code){PlanStatus=Keep($"Anderer Start · {origin} statt {f.A.Code}");return;}
+    if(f.A==null)MatchDeparture(f);
+    if(f.A!=null&&origin!=f.A.Code){PlanStatus=Keep($"Anderer Start · {origin} statt {f.A.Code}");return;}
     var updated=new SkyLog{Points=Sky.Points};
-    updated.SetPlan(root,store.Airports.GetValueOrDefault(target));
+    updated.SetPlan(root,store.Airports.GetValueOrDefault(target)??PlanAirport(root.GetProperty("destination"),target));
+    plannedOrigin=store.Airports.GetValueOrDefault(origin)??PlanAirport(root.GetProperty("origin"),origin);
+    expected=origin;
     Sky=updated;dest=target;plan=data;
-    PlanStatus=$"{origin} → {dest} · übernommen um {DateTime.Now:HH:mm:ss}";
+    if(f.A==null)MatchDeparture(f);
+    if(plan==null)return;
+    PlanStatus=f.A!=null?$"{origin} → {dest} · übernommen um {DateTime.Now:HH:mm:ss}":
+     $"{origin} → {dest} · "+(f.Status=="Unterwegs"&&departure==null?"Start nicht aufgezeichnet · nur Vorschau":"Warte auf Bestätigung der Startposition");
     if(f.HasSky)store.Write("sky/"+f.Id,Sky);
    }
   }catch(Exception ex){
@@ -81,10 +119,10 @@ class Recorder(Store store) {
  // Samples arrive at roughly 1 Hz. Never integrate over pauses or missed frames.
  public void Tick(Sample p,double dt=1){
   if(!double.IsFinite(p.X+p.Y+p.Alt+p.Speed+p.Height+p.Rate)||Math.Abs(p.X)>90||Math.Abs(p.Y)>180||p.X==0&&p.Y==0)return;
-  bool on=p.Ground>.5;
+  bool on=p.Ground!=0;
   if(Current==null){
    pending=null;PlanStatus="";nextFetch=default;
-   Current=new(){A=on?store.Near(p):null,Gap=!on};
+   Current=new();
    Position=p;
    if(on&&!parked)Photo("Abflug");
    parked=false;
@@ -92,13 +130,19 @@ class Recorder(Store store) {
   var f=Current;
   var prev=last??p;Position=last=p;
   frames++;
+  var dist=Geo.Nm(prev.X,prev.Y,p.X,p.Y);
+  bool jump=dist>Math.Max(.9,(p.Speed+prev.Speed)*Math.Max(1,p.Rate)*Math.Min(10,dt)/1800);
+  // Only a ground sample taken before liftoff can confirm the origin.
+  if(!arrived&&on&&f.Status=="In Vorbereitung"){
+   bool first=departure==null;
+   departure=p;
+   if(first||jump||frames%20==0||lastAirportCount!=store.Airports.Count)MatchDeparture(f);
+  }else if(!arrived&&f.A==null&&departure!=null&&lastAirportCount!=store.Airports.Count)MatchDeparture(f);
   if(!arrived&&store.Options.Pilot!=""&&DateTime.UtcNow>=nextFetch&&(on&&air==0&&f.Status=="In Vorbereitung"||plan==null&&frames<300)){
    _=RefreshPlan();
   }
   if(p.Camera!=prev.Camera)cameraDelay=p.Camera is 3 or 4 or 9 or 10 or 19?3:0;
   if(cameraDelay>0&&--cameraDelay==0)Photo("Aussenansicht");
-  var dist=Geo.Nm(prev.X,prev.Y,p.X,p.Y);
-  bool jump=dist>Math.Max(.9,(p.Speed+prev.Speed)*Math.Max(1,p.Rate)*Math.Min(10,dt)/1800);
   if(arrived){
    if(!on||p.Speed>45||jump){Reset(); Tick(!on?prev:p);return;}
    if(p.Speed>=1)still=0;
@@ -108,8 +152,12 @@ class Recorder(Store store) {
   if(on){ground++;air=0;}else{ground=0;air++;}
   if(f.Status=="In Vorbereitung"){
    Status="Bereit · "+(f.A?.Code??"Start unbekannt");
-   if(on&&(jump||frames%20==0))f.A=store.Near(p);
+
    if(air<3||p.Height<15)return;
+   if(departure==null){
+    f.Gap=true;
+    if(plan!=null)PlanStatus=$"{expected} → {dest} · Start nicht aufgezeichnet · nur Vorschau";
+   }
    f.Nm=f.A==null?0:Geo.Nm(f.A.X,f.A.Y,prev.X,prev.Y);
    if(f.Nm>8)f.Gap=true;
    f.Status="Unterwegs";f.Start=DateTime.UtcNow.AddSeconds(-air);f.Seconds=air-1;
@@ -145,7 +193,7 @@ class Recorder(Store store) {
   if(ground<8||p.Speed>=30)return;
   f.B=store.Near(p);f.End=DateTime.UtcNow;
   f.Status=f.Gap||f.A==null||f.B==null||f.Seconds<15?"Prüfen":"Gelandet";
-  if(plan!=null&&dest==f.B?.Code){
+  if(plan!=null&&expected==f.A?.Code&&dest==f.B?.Code){
    File.WriteAllText(store.PathOf("FlightPlans",f.Id+".json"),plan);f.Plan=true;
   }
   arrived=true;Status=f.Status;Hint="";
