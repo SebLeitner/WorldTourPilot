@@ -26,10 +26,20 @@ const wt=l=>'WT'+String(T.legs.indexOf(l)+1).padStart(3,'0')
 function link(l){
  const params=new URLSearchParams({
   // SimBrief public A20N variant "FlyByWire (MSFS) - All Versions".
-  type:'337364_1631550522735',reg:'D-ASTI',orig:l.a.code,dest:l.b.code,
+  type:'337364_1631550522735',reg:'D-ASTI',
   units:'KGS',addedfuel_units:'wgt',addedfuel_label:'extra',addedfuel:'2.0'
  })
+ if(l){
+  params.set('orig',l.a.code)
+  params.set('dest',l.b.code)
+ }
  return 'https://dispatch.simbrief.com/options/custom?'+params
+}
+function freeFlight(){
+ return `<section class="card row spread" aria-label="Freier Flug">
+ <div><b class="code">FREIER FLUG</b><br><small>FBW A32NX · D-ASTI · Extra Fuel +2.000 kg</small></div>
+ <a class="btn primary" href="${link()}" target="_blank" rel="noopener" aria-label="Freien Flug in SimBrief planen">In SimBrief planen ↗</a>
+ </section><br>`
 }
 function buttons(l){return `<div class="buttons"><a class="btn primary" target="_blank" rel="noopener" href="${link(l)}">In SimBrief planen ↗</a><small>FBW A32NX · D-ASTI · Extra Fuel +2.000 kg</small><a class="btn" href="#leg/${l.id}">Reiseführer</a></div>`}
 function entry(l){
@@ -222,7 +232,7 @@ function render(){
  $('#nav').innerHTML=Object.entries(pages).map(([k,v])=>`<a class="${mode==k?'active':''}" href="#${k}">${v}</a>`).join('')
  $('#status').textContent=D.status;$('#status').className=D.position?'live':''
  const content=({home,tour,map:mapPage,pass,book,settings,log:()=>'<h1>Flugbuch</h1><div class="card">'+(F.map(line).join('')||empty)+'</div>',photos:()=>'<h1>Erinnerungen</h1>'+gallery(F),leg:()=>leg(legId(id)),flight:()=>flight(byId(id))}[mode]||home)()
- $('#main').innerHTML=(mode==='home'&&D.live?`<div class="card row spread"><b>${esc(D.status)}</b>${esc(D.planStatus)} ${esc(D.hint)}<button onclick="api('photo',{})">Foto aufnehmen</button></div><br>`:'')+content
+ $('#main').innerHTML=(mode==='home'?freeFlight():'')+(mode==='home'&&D.live?`<div class="card row spread"><b>${esc(D.status)}</b>${esc(D.planStatus)} ${esc(D.hint)}<button onclick="api('photo',{})">Foto aufnehmen</button></div><br>`:'')+content
 }
 async function load(){
  D=await api('state');T=D.tours.find(t=>t.id===D.active);F=[...D.flights].reverse()
