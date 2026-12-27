@@ -1,6 +1,10 @@
-# WorldTourPilot 0.7.0
+# WorldTourPilot 0.7.1
 
 Dein lokales Reisejournal für den Microsoft Flight Simulator 2020 unter Windows x64. Behalte alle Flüge, blättere durch Fotos und entdecke die nächste offene Etappe. Die Vorlage führt in 57 Flügen von München einmal um die Welt.
+
+## Startdiagnose 0.7.1
+
+Bei manuellem Start öffnet sich die Übersicht auch bei laufender Instanz. Der Windows-Autostart über setup.ps1 verwendet --tray. Bei Startproblemen im entpackten Ordner Diagnose.cmd öffnen. Der Bericht enthält lokale Pfade und Fehlertexte. Er bleibt auf dem PC. Das Startprotokoll liegt unter %LOCALAPPDATA%\WorldTourPilot\Logs\startup.log, ersatzweise unter %TEMP%\WorldTourPilot\Logs.
 
 ## Erster Start
 

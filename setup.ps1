@@ -26,11 +26,12 @@ if($DataDir){
 $shell=New-Object -ComObject WScript.Shell
 function New-WorldTourLink([string]$folder){
  $link=$shell.CreateShortcut((Join-Path $folder 'WorldTourPilot.lnk'))
+ if($folder -eq [Environment]::GetFolderPath('Startup')){$link.Arguments='--tray'}
  $link.TargetPath="$target\WorldTourPilot.exe"
  $link.IconLocation="$target\wwwroot\WorldTourPilot.ico,0"
  $link.WorkingDirectory=$target
  $link.Save()
 }
 New-WorldTourLink ([Environment]::GetFolderPath('Programs'))
-if($AutoStart){New-WorldTourLink ([Environment]::GetFolderPath('Startup'))}
+if($AutoStart -or (Test-Path (Join-Path ([Environment]::GetFolderPath('Startup')) 'WorldTourPilot.lnk'))){New-WorldTourLink ([Environment]::GetFolderPath('Startup'))}
 Start-Process "$target\WorldTourPilot.exe" -WorkingDirectory $target

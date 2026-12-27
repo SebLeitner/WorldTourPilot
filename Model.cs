@@ -65,7 +65,7 @@ class Store {
   if(!Options.DirectLan){
    Options=Options with{Lan=true,DirectLan=true};Write("settings",Options);
   }
-  Backup();
+  try{Backup();}catch(Exception e){Startup.Write("Tagesbackup fehlgeschlagen · "+e);}
  }
  public void Log(string msg){try{File.AppendAllText(PathOf("Logs","app.log"),$"{DateTime.Now:s} {msg}\n");}catch(IOException){}}
  public void Backup(){

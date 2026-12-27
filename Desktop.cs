@@ -19,10 +19,14 @@ class Desktop : NativeWindow {
   base.WndProc(ref m);
  }
  public Desktop(Store s,Recorder r){store=s;rec=r;CreateHandle(new CreateParams());}
- public void Run(string url){
-  using var icon=new Icon(Path.Combine(AppContext.BaseDirectory,"wwwroot","WorldTourPilot.ico"),SystemInformation.SmallIconSize);
+ static Icon LoadIcon(){
+  try{return new Icon(Path.Combine(AppContext.BaseDirectory,"wwwroot","WorldTourPilot.ico"),SystemInformation.SmallIconSize);}
+  catch(Exception ex){Startup.Write("Ersatzsymbol · "+ex.Message);return (Icon)SystemIcons.Application.Clone();}
+ }
+ public void Run(string url,EventWaitHandle show,bool background){
+  using var icon=LoadIcon();
   using var tray=new NotifyIcon{Icon=icon,Text="WorldTourPilot",Visible=true};
-  void Open(string target)=>Process.Start(new ProcessStartInfo(target){UseShellExecute=true});
+  void Open(string target)=>Startup.Open(target);
   var menu=new ContextMenuStrip();
   tray.ContextMenuStrip=menu;
   tray.DoubleClick+=(_,_)=>Open(url);
@@ -44,10 +48,13 @@ class Desktop : NativeWindow {
   var camera=new Camera(store,rec);
   rec.Capture=(f,p,label)=>_=Task.Run(()=>camera.Take(f,p,label));
   if(!RegisterHotKey(Handle,1,0x4003,0x7B))rec.PhotoStatus="Strg+Alt+F12 belegt";
-  if(!File.Exists(store.PathOf("Database","welcome"))){
-   Open(url); File.WriteAllText(store.PathOf("Database","welcome"),"1");
-  }
-  tray.ShowBalloonTip(4000,"WorldTourPilot",url,ToolTipIcon.Info);
+  using var timer=new System.Windows.Forms.Timer{Interval=300};
+  timer.Tick+=(_,_)=>{if(show.WaitOne(0))Open(url);};
+  timer.Start();
+  Startup.Step("Tray aktiv · "+url);
+  if(!background)Open(url);
+  try{tray.ShowBalloonTip(4000,"WorldTourPilot",url,ToolTipIcon.Info);}
+  catch(Exception e){Startup.Write(e.ToString());}
   Application.Run(); UnregisterHotKey(Handle,1);DestroyHandle();
  }
 }

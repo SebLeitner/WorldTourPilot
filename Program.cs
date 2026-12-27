@@ -13,22 +13,53 @@ class Program {
   return b.Length==4&&(b[0]==10||b[0]==192&&b[1]==168||b[0]==172&&b[1]>=16&&b[1]<=31||b[0]==169&&b[1]==254);
  }
  [STAThread]
- static void Main(string[] args){
+ static int Main(string[] args){
+  try{
+   Startup.Step("Start 0.7.1 · "+AppContext.BaseDirectory);
+   AppDomain.CurrentDomain.UnhandledException+=(_,e)=>Startup.Write("Unbehandelter Fehler: "+e.ExceptionObject);
+#if WINDOWS
+   ApplicationConfiguration.Initialize();
+   Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
+   Application.ThreadException+=(_,e)=>Startup.Error(e.Exception,"Oberflächenfehler");
+#endif
+   Run(args);
+   Startup.Write("Normal beendet");
+   return 0;
+  }catch(Exception e){
+   Startup.Error(e,"Start oder Betrieb fehlgeschlagen");
+   return 1;
+  }
+ }
+ static void Run(string[] args){
   if(args.Contains("--test")){Replay.Test();return;}
   using var single=new Mutex(true,"WorldTourPilot-05"+(args.Contains("--demo")?Environment.ProcessId.ToString():""),out var first);
-  if(!first)return;
+  if(!first){
+   Startup.Write("Zweite Instanz");
+#if WINDOWS
+   if(!args.Contains("--tray"))Startup.Activate();
+#endif
+   return;
+  }
+#if WINDOWS
+  using var show=new EventWaitHandle(false,EventResetMode.AutoReset,Startup.SignalName);
+#endif
   var root=Environment.GetEnvironmentVariable("WORLDTOURPILOT_DATA");
   if(string.IsNullOrWhiteSpace(root))root=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),"WorldTourPilot");
+  Startup.Step("Reisejournal laden · "+root);
   var store=new Store(root);
+  Startup.Step("Weboberfläche laden");
   var rec=new Recorder(store);
   var home=AppContext.BaseDirectory;
   var statics=Directory.Exists(Path.Combine(home,"wwwroot"))?Path.Combine(home,"wwwroot"):Path.GetFullPath("wwwroot");
+  foreach(string asset in new[]{"index.html","app.js","recorder.js","style.css"})
+   if(!File.Exists(Path.Combine(statics,asset)))throw new FileNotFoundException($"wwwroot/{asset} fehlt. Bitte das gesamte ZIP in einen neuen Ordner entpacken.");
   var builder=WebApplication.CreateBuilder(new WebApplicationOptions{ContentRootPath=home,WebRootPath=statics});
   var ip=store.Options.Lan?IPAddress.Any:IPAddress.Loopback;
-  int port=store.Options.Port;
+  int port=store.Options.Port is >=1024 and <=65535?store.Options.Port:18766;
+  int attempts=0;
   while(true){
    try{using var test=new TcpListener(ip,port);test.Start();break;}
-   catch(SocketException){port=port>=65535?18766:port+1;}
+   catch(SocketException){if(++attempts>=1024)throw;port=port>=65535?18766:port+1;}
   }
   var url=$"http://127.0.0.1:{port}/";
   builder.WebHost.UseUrls($"http://{ip}:{port}");
@@ -122,7 +153,9 @@ class Program {
    return Results.Ok();
   });
   app.MapPost("/api/photo",()=>{lock(store)rec.Photo("Favorit");return Results.Ok();});
+  Startup.Step("Webserver starten · "+url);
   app.Start();
+  Startup.Step("Dashboard bereit · "+url);
   rec.Finished=movies.Enqueue;
   using var stop=new CancellationTokenSource();
   _=Task.Run(()=>movies.Work(stop.Token));
@@ -132,10 +165,10 @@ class Program {
    while(true){await Task.Delay(TimeSpan.FromMinutes(30));try{store.Backup();}catch(Exception ex){store.Log(ex.Message);}}
   });
 #if WINDOWS
-  ApplicationConfiguration.Initialize();
+  Startup.Step("Tray starten");
   var desktop=new Desktop(store,rec);
   _=Task.Run(()=>Sim.Run(store,rec));
-  desktop.Run(url);
+  desktop.Run(url,show,args.Contains("--tray"));
   lock(store)rec.Reset();
   stop.Cancel();
   app.StopAsync().GetAwaiter().GetResult();

@@ -11,7 +11,7 @@ dotnet run -p:Replay=true -- --test
 if($LASTEXITCODE){throw 'Replay failed'}
 dotnet publish -c Release -r win-x64 --self-contained true -o bin/win-package
 if($LASTEXITCODE){throw 'Build failed'}
-Copy-Item setup.ps1,start.ps1,backup.ps1,README.md,NOTICE.txt bin/win-package -Force
+Copy-Item Diagnose.cmd,setup.ps1,start.ps1,backup.ps1,README.md,NOTICE.txt bin/win-package -Force
 if($SimConnect){Copy-Item -LiteralPath $SimConnect -Destination bin/win-package/SimConnect.dll}
 if(!(Test-Path bin/win-package/airports.csv)){
  try{Invoke-WebRequest -UseBasicParsing -Uri 'https://davidmegginson.github.io/ourairports-data/airports.csv' -OutFile bin/win-package/airports.csv}
