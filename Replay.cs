@@ -80,12 +80,14 @@ static class Replay {
   Check(second.Flights.Single().Seconds==60,"Pause ohne zusätzliche Zeit");
   var reload=new Store(path);Check(reload.Match(reload.Tours.First()).Count==2,"Neustart");
   var points=reload.ReadSky(s.Flights[0].Id)!.Points;Check(points.Count>350&&points.Last().View=="Ankunft"&&points[5].Temp==-33,"SkyView dauerhaft gespeichert");
+  RecorderTests.Test(s,s.Flights[0]);
  }
  public static void Demo(Store s){
   lock(s){
    if(s.Flights.Count>0)return;
    var r=new Recorder(s);foreach(var l in s.Tours.First().Legs.Take(2)){Fly(r,l);r.Reset();}
    foreach(var f in s.Flights){f.Start=f.Start.AddMinutes(-30);f.Note="Simulierter Testflug";s.Save(f);}
+   RecorderTests.Generate(s,s.Flights.First());
   }
  }
 }

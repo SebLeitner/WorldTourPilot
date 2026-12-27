@@ -2,6 +2,7 @@ using System.Text.Json;
 
 class Recorder(Store store) {
  public Flight? Current;
+ public readonly BlackBox Box=new(store);
  public Flight? Recent;
  public SkyLog Sky=new();
  public DateTime RecentAt;
@@ -61,6 +62,7 @@ class Recorder(Store store) {
   if(Current!=null&&Position!=null&&store.Options.Photos)Capture?.Invoke(Current,Position,label);
  }
  public void Reset(){
+  Box.Close();
   if(Current is {Status:"Unterwegs"} f){f.Status="Unterbrochen";Save(f);}
   pending=null;Current=null;Sky=new();Position=last=null;Hint="";ClearPlan();departure=null;PlanStatus="";
   air=ground=frames=cameraDelay=still=level=0;approach=arrived=cruise=false;hints.Clear();nextFetch=default;
@@ -146,7 +148,7 @@ class Recorder(Store store) {
   if(arrived){
    if(!on||p.Speed>45||jump){Reset(); Tick(!on?prev:p);return;}
    if(p.Speed>=1)still=0;
-   if(p.Speed<1&&(p.Brake>.5||++still>=30)){Photo("Ankunft");Reset();parked=true;}
+   if(p.Speed<1&&(p.Brake>.5||++still>=120)){Photo("Ankunft");Reset();parked=true;}
    return;
   }
   if(on){ground++;air=0;}else{ground=0;air++;}

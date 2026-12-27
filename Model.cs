@@ -42,7 +42,7 @@ class Store {
  public string PathOf(string dir,string file="")=>Path.Combine(Root,dir,file);
  public Store(string root){
   Root=root;
-  foreach(string dir in "Database Photos Thumbnails FlightPlans Tours Backups Exports Logs".Split())Directory.CreateDirectory(PathOf(dir));
+  foreach(string dir in "Recordings Database Photos Thumbnails FlightPlans Tours Backups Exports Logs".Split())Directory.CreateDirectory(PathOf(dir));
   db=new(new SqliteConnectionStringBuilder{DataSource=PathOf("Database","journal.db"),Pooling=false}.ToString());
   db.Open();
   using var cmd=db.CreateCommand();
