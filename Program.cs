@@ -53,12 +53,13 @@ class Program {
   });
   app.UseDefaultFiles();app.UseStaticFiles();
   movies.Map(app,rec);
+  RecordingApi.Map(app,store,rec);
   app.MapGet("/api/state",(HttpContext c)=>{
    lock(store){
     var t=store.Tours.First(x=>x.Id==store.Active);
     var matches=store.Match(t);
     return Results.Text(JsonSerializer.Serialize(new{store.Tours,store.Active,store.Flights,matches,
-     live=rec.Current,rec.Position,rec.Status,rec.Hint,rec.PhotoStatus,rec.PlanStatus,rec.Refreshing,port,
+     recording=rec.Box.Muted?"Replay-Modus":rec.Box.State,muted=rec.Box.Muted,live=rec.Current,rec.Position,rec.Status,rec.Hint,rec.PhotoStatus,rec.PlanStatus,rec.Refreshing,port,
      root=Local(c)?root:"",lanUrls=Local(c)?lanUrls:[],settings=Local(c)?store.Options:null,
      airports=store.Airports.Count},Store.Json),"application/json");
    }
@@ -135,6 +136,7 @@ class Program {
   var desktop=new Desktop(store,rec);
   _=Task.Run(()=>Sim.Run(store,rec));
   desktop.Run(url);
+  lock(store)rec.Reset();
   stop.Cancel();
   app.StopAsync().GetAwaiter().GetResult();
 #else

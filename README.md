@@ -1,4 +1,4 @@
-# WorldTourPilot 0.6.2
+# WorldTourPilot 0.7.0
 
 Dein lokales Reisejournal für den Microsoft Flight Simulator 2020 unter Windows x64. Behalte alle Flüge, blättere durch Fotos und entdecke die nächste offene Etappe. Die Vorlage führt in 57 Flügen von München einmal um die Welt.
 
@@ -27,11 +27,29 @@ Ohne Autostart den Schalter weglassen. Zum Entfernen der Autostart-Verknüpfung 
 
 Unter „Freier Flug“ auf **SimBrief → Jetzt aktualisieren** klicken. Ohne laufenden Flug erscheint eine Vorschau. Am Boden und unterwegs übernimmt WorldTourPilot einen neuen passenden Plan sofort. Solange der Startplatz unbekannt ist, erscheint der Plan als Vorschau. Die erste Bodenposition vor dem Abheben und ein nachträglich geladener Flughafenindex lösen den Abgleich erneut aus. Fehlt der Platz im Index, können SimBrief-Koordinaten innerhalb von sechs Seemeilen die Bodenposition bestätigen. Beim Start des Programms mitten im Flug wird die Vorschau nicht als bestätigter Abflug gewertet. Bei einem Fehler bleibt der zuletzt übernommene Plan erhalten. Die automatische Abfrage am Boden bleibt aktiv. Die Übernahme aktualisiert das Journal und SkyView. Flugsimulator, MCDU und Tankinhalt bleiben unverändert.
 
+## Flight Recorder · 0.7.0
+
+Starte WorldTourPilot vor dem Rollen. Auf der Übersicht erscheint bei Bewegung **REC**. Die Aufnahme beginnt bei etwa 0,6 kt oder beim Einstieg in einen laufenden Flug. Erst ein bestätigter Flug wird im Flugbuch verknüpft. Bei der Ankunft nach dem Ausrollen beendet der Rekorder die Aufnahme unter 1 kt mit gesetzter Parkbremse oder nach etwa zwei Minuten Stillstand. Ein langer Halt beim Rollen kann die Aufnahme vorzeitig beenden. Im Flugbuch die Seite nach dem Parken neu öffnen.
+
+Die Abtastung richtet sich nach der Simulatorzeit und der verfügbaren Bildrate. Ziel sind 20 Hz am Boden ab 40 kt und in der Luft unter 2.500 ft AGL, 1 Hz nach einer Minute ruhigen Reiseflugs über 5.000 ft AGL und sonst 5 Hz. Zu wenige Frames und Zeitbeschleunigung reduzieren die Auflösung. Der Ordner Recordings enthält pro Flug eine WTP1-Datei mit komprimierten Blöcken von etwa fünf Sekunden. Bei Abbruch können die letzten Sekunden fehlen. Die täglichen SQLite-Sicherungen enthalten nur das Journal. backup.ps1 sichert auch den gesamten Ordner Recordings. Beim Löschen einer Aufnahme bleiben bereits exportierte CSV-Dateien und ältere Backups erhalten.
+
+Im Flugbuch einen neuen Flug öffnen. Messreihe auswählen und mit dem Schieberegler oder einer Ereignismarke zur gewünschten Stelle springen. Die Marken sind Schätzungen. Der Bericht nimmt die letzte Bodenberührung, die Vertikalgeschwindigkeit unmittelbar davor und die höchste gemessene G-Kraft der ersten Sekunde. Die Ausrollstrecke endet unter 30 kt. Wenn Bahnkoordinaten, Flugzeugposition und Richtung zusammenpassen, wird die Entfernung entlang der Bahn ab der versetzten Schwelle geschätzt. Die lokale OurAirports-Tabelle deckt nur einen Teil der Bahnen ab. Nur für die Simulation.
+
+### Kurztest mit Sky Dolly unter Windows
+
+1. Einen kurzen Testflug mit dem A32NX einschließlich Start, Landung und Parkbremse machen. REC prüfen. Die Aufzeichnung läuft ohne Sky Dolly.
+2. Im Flugbuch den Testflug öffnen und den Landebericht prüfen. „Landung“ wählen. Der Export enthält bis zu fünf Minuten vorher und zwei Minuten danach. „Start“ enthält bis zu 90 Sekunden vorher und drei Minuten danach.
+3. Für den optionalen Startknopf Sky Dolly so entpacken, dass die Datei unter `%USERPROFILE%\Tools\SkyDolly\SkyDolly.exe` liegt. Auf dem Simulator-PC über localhost oder 127.0.0.1 „Exportieren & Sky Dolly starten“ wählen. WorldTourPilot pausiert die Flugerkennung und öffnet den Explorer mit der CSV im Ordner Exports. Der Startknopf, die Replay-Umschaltung und das Löschen sind nur am PC verfügbar. Für andere Installationsorte „CSV herunterladen“ wählen und vor dem Abspielen den Replay-Modus von Hand einschalten.
+4. Eine separate MSFS-Sitzung mit demselben Flugzeug laden, gegebenenfalls das Online-Flugnetz verlassen. Sky Dolly versetzt das Flugzeug beim Abspielen. In Sky Dolly den CSV-Import mit dem Format **Flight Recorder** wählen und die CSV laden. Wiedergabe starten und den Anflug, Fahrwerk und Klappen aus der Außenansicht kontrollieren.
+5. Nach der Wiedergabe erst MSFS ins Hauptmenü zurückbringen, dann in WorldTourPilot „Flugerkennung fortsetzen“ drücken. Der Replay-Modus gilt bis zum Ausschalten oder Neustart der App.
+
+Die 43 Spalten orientieren sich am [CSV-Importer](https://github.com/till213/SkyDolly/blob/main/src/Plugins/Flight/Import/CsvImport/src/FlightRecorderCsvParser.cpp). Sky Dolly importiert manuell. Das tatsächliche Zusammenspiel mit MSFS 2020 und FBW ist noch zu testen. Flugzeuginterne Systeme und Animationen können abweichen. Alte Reiseeinträge enthalten keine hochauflösende Aufnahme.
+
 ## Unterwegs
 
-Das Programm wartet im Tray, versucht alle fünf Sekunden eine Verbindung und liest etwa einmal pro Sekunde SimConnect-Daten. Ein Flug zählt erst nach drei Beobachtungen in der Luft und mehr als 15 ft über Grund. Ein Datenbankstand wird im Flug alle fünf Beobachtungen gespeichert. Geschätzte Zeiten basieren auf aktiver Echtzeit, auch bei Zeitbeschleunigung. Die Route wird ungefähr alle fünf Sekunden gespeichert. Pausen werden übersprungen.
+Das Programm wartet im Tray, versucht alle fünf Sekunden eine Verbindung und liest für die Flugerkennung etwa einmal pro Sekunde SimConnect-Daten. Ein Flug zählt erst nach drei Beobachtungen in der Luft und mehr als 15 ft über Grund. Ein Datenbankstand wird im Flug alle fünf Beobachtungen gespeichert. Geschätzte Zeiten basieren auf aktiver Echtzeit, auch bei Zeitbeschleunigung. Die Route wird ungefähr alle fünf Sekunden gespeichert. Pausen werden übersprungen.
 
-Nach acht Bodensamples und weniger als 30 kt wird die Ankunft verbucht. Eine kurze Bodenberührung lässt den Flug offen. Änderungen der Kamerasicht, Start, Reiseflug, Anflug, Landung und markierte Orte können Fotos auslösen. Strg + Alt + F12 markiert ein zusätzliches Foto als Favorit. WorldTourPilot wechselt die Kamera nie selbst. Halte das MSFS-Hauptfenster sichtbar. Bei mehreren Simulatorfenstern die Bildquelle vor dem ersten langen Flug prüfen. Screenshots können eingeblendete Inhalte enthalten. Unter Einstellungen lassen sich Aufnahmen ganz deaktivieren.
+Nach acht Bodensamples und weniger als 30 kt wird die Ankunft verbucht. Eine kurze Bodenberührung lässt den Flug offen. Änderungen der Kamerasicht, Start, Reiseflug, Anflug, Landung und markierte Orte können Fotos auslösen. Strg + Alt + F12 markiert ein zusätzliches Foto als Favorit. WorldTourPilot wechselt die Kamera nie selbst. Halte das MSFS-Hauptfenster sichtbar. Bei mehreren Simulatorfenstern die Bildquelle vor dem ersten langen Flug prüfen. Screenshots können eingeblendete Inhalte enthalten. Unter Einstellungen lassen sich automatische Fotos deaktivieren.
 
 Das Journal gleicht tatsächlichen Abflug und Ankunft mit jeder Reise ab. Wiederholungen bleiben im Flugbuch. Die erste offene Etappe erscheint im Dashboard und im Tray. Gleiche Start- und Zielorte können auch einen Trainingsflug der Reise zuordnen. Über die Flugdetailseite lässt sich diese Zuordnung lösen. Bei Bedarf in der Etappe den richtigen Flug nachträglich auswählen. Abbruch, unklare Position und größere Positionssprünge führen zu Unterbrochen oder Prüfen. Die App öffnet keine Rückfragen während des Flugs.
 

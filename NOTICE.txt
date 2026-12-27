@@ -57,3 +57,4 @@ SOFTWARE.
 
 SkyView map: Natural Earth Admin 0 Countries 1:50m and Populated Places 1:110m (public domain).
 https://www.naturalearthdata.com/
+Runway data derived from OurAirports (public domain) https://ourairports.com/data/ · simulation only.

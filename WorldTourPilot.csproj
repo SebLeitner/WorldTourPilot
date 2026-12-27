@@ -5,7 +5,7 @@
     <UseWindowsForms>true</UseWindowsForms>
     <OutputType>WinExe</OutputType>
     <ApplicationIcon>wwwroot/WorldTourPilot.ico</ApplicationIcon>
-    <Version>0.6.2</Version>
+    <Version>0.7.0</Version>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
@@ -20,5 +20,6 @@
     <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.5" />
     <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" Version="3.0.5" />
     <Content Update="Tour.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="runways.tsv" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

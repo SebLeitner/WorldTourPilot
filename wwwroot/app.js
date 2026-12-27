@@ -147,7 +147,7 @@ function flight(f){
  <button onclick="edit('${f.id}',{link:''})">Von dieser Reise lösen</button></div>
  <div class="buttons"><a class="btn primary" href="/passenger?id=${f.id}">SkyView · Wiedergabe</a></div>
  <label>Eigene Erinnerungen<textarea rows="3" id="note">${esc(f.note)}</textarea></label><button onclick="edit('${f.id}',{note:$('#note').value}).then(()=>toast('Notiz gespeichert'))">Speichern</button>
- ${f.plan?'<p>SimBrief-Flugplan lokal archiviert</p>':''}</div>${world(f)}</div>${gallery([f])}`
+ ${f.plan?'<p>SimBrief-Flugplan lokal archiviert</p>':''}</div>${world(f)}</div><section class="card" id="recording">Flugdaten laden …</section>${gallery([f])}`
 }
 function traveled(){return T.legs.map(l=>byId(D.matches[l.id])).filter(Boolean)}
 function stamps(list){
@@ -246,7 +246,8 @@ function render(){
  $('#nav').innerHTML='<a href="/passenger" target="_blank" rel="noopener">✈ SkyView</a>'+Object.entries(pages).map(([k,v])=>`<a class="${mode==k?'active':''}" href="#${k}">${v}</a>`).join('')
  $('#status').textContent=D.status;$('#status').className=D.position?'live':''
  const content=({home,tour,map:mapPage,pass,book,settings,log:()=>'<h1>Flugbuch</h1><div class="card">'+(F.map(line).join('')||empty)+'</div>',photos:()=>'<h1>Erinnerungen</h1>'+gallery(F),leg:()=>leg(legId(id)),flight:()=>flight(byId(id))}[mode]||home)()
- $('#main').innerHTML=(mode==='home'?freeFlight()+simbriefPanel():'')+(mode==='home'&&D.live?`<div class="card row spread"><b>${esc(D.status)}</b>${esc(D.hint)}<button onclick="api('photo',{})">Foto aufnehmen</button></div><br>`:'')+content
+ $('#main').innerHTML=(D.muted?`<div class="card row spread"><b>Replay-Modus · Flugerkennung pausiert</b>${D.settings?'<button onclick="switchReplay(false)">Flugerkennung fortsetzen</button>':''}</div>`:'')+(mode==='home'?freeFlight()+simbriefPanel():'')+(mode==='home'&&D.live?`<div class="card row spread"><b>${esc(D.status)}</b><span>${esc(D.recording)}</span>${esc(D.hint)}<button onclick="api('photo',{})">Foto aufnehmen</button></div><br>`:'')+content
+ if(mode==='flight'&&byId(id))recordingPanel(id)
 }
 async function load(){
  D=await api('state');T=D.tours.find(t=>t.id===D.active);F=[...D.flights].reverse()
